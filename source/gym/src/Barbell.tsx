@@ -1,0 +1,27 @@
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import type { Plan } from "./data";
+const THICK = 0.19, INNER = 1.32;
+function plate(p: Plan) {
+  const r = p.size, h = THICK / 2, pts = [[0.07, -h * 0.8], [0.2, -h * 0.8], [0.23, -h * 0.45], [r * 0.7, -h * 0.45], [r * 0.76, -h], [r - 0.035, -h], [r, -h * 0.6], [r, h * 0.6], [r - 0.035, h], [r * 0.76, h], [r * 0.7, h * 0.45], [0.23, h * 0.45], [0.2, h * 0.8], [0.07, h * 0.8]].map(([x, y]) => new THREE.Vector2(x, y));
+  const disc = new THREE.Mesh(new THREE.LatheGeometry(pts, 72), new THREE.MeshStandardMaterial({ color: p.plate, roughness: 0.42, metalness: 0.05 })), g = new THREE.Group(), c = document.createElement("canvas"); c.width = c.height = 512; const k = c.getContext("2d")!; k.translate(256, 256); k.fillStyle = p.id === "m1" || p.id === "m3" ? "#16181d" : "#ffffff"; k.font = "900 92px 'Big Shoulders Display Variable', Impact, sans-serif"; k.textAlign = "center"; k.textBaseline = "middle"; for (let i = 0; i < 2; i++) { k.fillText(p.name.toUpperCase(), 0, -170); k.rotate(Math.PI); }
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; for (const s of [-1, 1]) { const face = new THREE.Mesh(new THREE.CircleGeometry(r * 0.985, 64), new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 })); face.rotation.x = (-s * Math.PI) / 2; face.position.y = s * (h + 0.002); g.add(face); } disc.castShadow = disc.receiveShadow = true; g.add(disc); g.rotation.z = -Math.PI / 2; return g;
+}
+/** The plan as a real 3D barbell. Drag it to look around. */
+export default function Barbell({ plans, chosen }: { plans: Plan[]; chosen: string }) {
+  const cv = useRef<HTMLCanvasElement>(null), pick = useRef(0); pick.current = plans.findIndex(p => p.id === chosen);
+  useEffect(() => {
+    const canvas = cv.current!, box = canvas.parentElement!, r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.toneMapping = THREE.NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 60), pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.75; const sun = new THREE.DirectionalLight("#fff", 2.2); sun.position.set(-3, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6; Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 3, bottom: -3 }); scene.add(sun);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    const bar = new THREE.Group(), steel = new THREE.MeshStandardMaterial({ color: "#c9ced6", metalness: 1, roughness: 0.24 }), grip = new THREE.MeshStandardMaterial({ color: "#8f959e", metalness: 0.9, roughness: 0.5 }), rod = (l: number, a: number, x: number, m: THREE.Material) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(a, a, l, 32), m); o.rotation.z = Math.PI / 2; o.position.x = x; o.castShadow = true; bar.add(o); }; rod(2.6, 0.042, 0, steel); for (const s of [-1, 1]) { rod(0.7, 0.044, s * 0.62, grip); rod(0.09, 0.11, s * (INNER - 0.05), steel); rod(1.35, 0.068, s * (INNER + 0.67), steel); } scene.add(bar);
+    const discs = [-1, 1].flatMap(s => plans.map((p, i) => { const o = plate(p); o.position.x = s * 3.6; o.visible = false; bar.add(o); return { s, i, o, v: 0 }; }));
+    const look = new OrbitControls(cam, canvas); Object.assign(look, { enableZoom: false, enablePan: false, enableDamping: true, minPolarAngle: 0.9, maxPolarAngle: 1.52 }); cam.position.set(3.4, 1.9, 5.4); look.target.set(0, 0.85, 0);
+    const size = () => { const w = Math.max(1, box.clientWidth), h = Math.max(1, box.clientHeight); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(w, h, false); cam.aspect = w / h; const far = Math.max(6.4, 10.6 / cam.aspect); cam.position.sub(look.target).setLength(far).add(look.target); cam.updateProjectionMatrix(); }; const o = new ResizeObserver(size); o.observe(box); size();
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let id = 0, last = performance.now(), y = 0.8; const step = (t: number) => { const dt = Math.min(0.033, (t - last) / 1000), n = pick.current; last = t; for (const d of discs) { const on = d.i <= n, want = on ? d.s * (INNER + THICK * 0.55 + (n - d.i) * (THICK + 0.012)) : d.s * 3.6; if (calm) d.o.position.x = want; else { d.v += ((want - d.o.position.x) * 95 - d.v * 15) * dt; d.o.position.x += d.v * dt; } if (on || Math.abs(d.o.position.x) < 2.7) d.o.position.x = d.s * Math.max(INNER + THICK * 0.5, Math.abs(d.o.position.x)); d.o.visible = on || Math.abs(d.o.position.x) < 3.3; } y += ((plans[n]?.size ?? 1) - y) * Math.min(1, dt * 9); bar.position.y = y; look.update(); r.render(scene, cam); id = requestAnimationFrame(step); }; id = requestAnimationFrame(step);
+    return () => { cancelAnimationFrame(id); o.disconnect(); look.dispose(); pm.dispose(); r.dispose(); };
+  }, [plans]);
+  return <div className="bar3d"><canvas ref={cv} role="img" aria-label={`A barbell loaded for ${plans.find(p => p.id === chosen)?.name}. Drag to look around.`} /></div>;
+}

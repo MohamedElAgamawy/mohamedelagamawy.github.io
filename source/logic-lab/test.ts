@@ -1,0 +1,16 @@
+// Run with: node logic-lab/test.ts
+import assert from "node:assert/strict"; import { EXAMPLES, GATES, decode, encode, formula, hasLoop, settle, truthTable, type Circuit, type Gate, type Values } from "./src/logic.ts";
+const bits = (s: string) => [...s].map(x => x === "1"), table: Record<Gate, string> = { AND: "0001", OR: "0111", NOT: "11", NAND: "1110", NOR: "1000", XOR: "0110", XNOR: "1001" };
+for (const g of Object.keys(table) as Gate[]) if (g !== "NOT") ["00", "01", "10", "11"].forEach((v, i) => assert.equal(GATES[g](bits(v)), table[g][i] === "1", `${g} ${v}`)); assert.equal(GATES.NOT([true]), false); assert.equal(GATES.NOT([false]), true);
+const row = (name: string) => truthTable(EXAMPLES[name]); for (const r of row("Half adder").rows) { const n = r.in.filter(Boolean).length; assert.deepEqual(r.out, [n > 1, n % 2 === 1]); }
+for (const r of row("Full adder").rows) { const n = r.in.filter(Boolean).length; assert.deepEqual(r.out, [n > 1, n % 2 === 1]); } row("2 to 4 decoder").rows.forEach((r, i) => assert.deepEqual(r.out, [0, 1, 2, 3].map(n => n === i)));
+assert.equal(formula(EXAMPLES["Half adder"], "s"), "A XOR B"); assert.equal(formula(EXAMPLES["2 to 4 decoder"], "d1"), "NOT A AND B"); assert.equal(formula(EXAMPLES["SR latch"], "o"), null);
+for (const n in EXAMPLES) assert.equal(hasLoop(EXAMPLES[n]), n === "SR latch" || n === "Clocked memory", n);
+/** Plays a list of changes and keeps the memory between them, like the page does. */
+const play = (c: Circuit) => { let parts = c.parts, v: Values = settle(c); return (set: Record<string, boolean>) => { for (const id in set) parts = { ...parts, [id]: { ...parts[id], on: set[id] } }; return (v = settle({ parts, wires: c.wires }, v)); }; };
+let sr = play(EXAMPLES["SR latch"]); assert.equal(sr({}).o, false); assert.equal(sr({ s: true }).o, true); assert.equal(sr({ s: false }).o, true, "remembers set"); assert.equal(sr({ r: true }).o, false); assert.equal(sr({ r: false }).o, false, "remembers reset"); assert.equal(sr({}).p, true);
+const d = play(EXAMPLES["Clocked memory"]); assert.equal(d({ d: true, k: true }).o, true); d({ k: false }); assert.equal(d({ d: false }).o, true, "holds while the clock is off"); assert.equal(d({ k: true }).o, false); d({ k: false }); assert.equal(d({ d: true }).o, false);
+const ring: Circuit = { parts: { n: { type: "NOT", x: 0, y: 0 }, o: { type: "OUT", x: 9, y: 0, name: "Out" } }, wires: [{ from: "n", to: "n", pin: 0 }, { from: "n", to: "o", pin: 0 }] }; assert.deepEqual(settle(ring), { n: null, o: null });
+for (const n in EXAMPLES) { const c = EXAMPLES[n], back = decode(encode(c))!; assert.deepEqual(truthTable(back).rows, truthTable(c).rows); assert.equal(back.wires.length, c.wires.length); assert.deepEqual(Object.values(back.parts).map(p => p.name), Object.values(c.parts).map(p => p.name)); }
+const raw = (x: unknown) => btoa(JSON.stringify(x)); for (const bad of ["", "%%%", raw({}), raw([[[99, 0, 0, 0, ""]], []]), raw([[[0, "x", 0, 0, ""]], []]), raw([[[0, 0, 0, 0, "A"]], [[0, 0, 0]]]), raw([[[0, 0, 0, 0, "A"], [2, 0, 0, 0, "B"]], [[0, 1, 7]]]), raw([[[2, 0, 0, 0, "A"], [2, 0, 0, 0, "B"]], [[0, 1, 0]]])]) assert.equal(decode(bad), null, bad);
+console.log("Logic lab: all checks passed.");

@@ -2,14 +2,14 @@
 <title>Cairo Metro route finder</title><meta name="description" content="Choose two Cairo Metro stations and see which lines to take and where to change.">
 <link rel="icon" href="../../icon.svg"><script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><style>
 .plan{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:40px;align-items:start}
-.pair{display:grid;gap:14px}.opts{display:flex;gap:20px;border:0;padding:0;margin:0}.opts label{display:flex;align-items:center;gap:8px;font-weight:400}.opts input{width:18px;height:18px;accent-color:var(--pine)}
-#sum{font-size:1.5rem;font-weight:700;font-stretch:78%}
-.leg{--c:#999;border-inline-start:8px solid var(--c);padding:2px 0 14px 18px;margin-top:14px}.leg h3{font-size:1.25rem}.leg p{margin:4px 0}
+.pair{display:grid;gap:16px}.opts{display:flex;gap:20px;border:0;padding:0;margin:0}.opts label{display:flex;align-items:center;gap:8px;font-weight:400}.opts input{width:18px;height:18px;accent-color:var(--deep)}
+#sum{font:650 1.6rem/1.2 "Alexandria",sans-serif;letter-spacing:-.03em}
+.leg{--c:#999;border-inline-start:7px solid var(--c);padding:2px 0 14px 18px;margin-top:14px}.leg h3{font-size:1.25rem}.leg p{margin:4px 0}
 .leg summary{cursor:pointer;font-weight:600;padding:4px 0}.leg ol{margin:4px 0 0;padding-inline-start:20px}
 .l1{--c:#2c6fbb}.l2{--c:#d1202f}.l3{--c:#2f9e44}
-#map{background:var(--soft);border:1px solid var(--rule);border-radius:6px}#map svg{display:block;width:100%;height:auto}
+#map{background:var(--soft);border-radius:28px;padding:10px}#map svg{display:block;width:100%;height:auto}
 #map path{fill:none;stroke:var(--c);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}#map .base{opacity:.32}#map .on{stroke-width:12}
-#map circle{fill:var(--paper);stroke:var(--pine);stroke-width:2;cursor:pointer}#map circle:hover,#map circle.end{fill:var(--red)}#map text{font:600 17px "Instrument Sans","Segoe UI",sans-serif;fill:var(--pine);paint-order:stroke;stroke:var(--soft);stroke-width:5px;pointer-events:none}
+#map circle{fill:var(--paper);stroke:var(--pine);stroke-width:2;cursor:pointer}#map circle:hover,#map circle.end{fill:var(--deep)}#map text{font:600 17px "Instrument Sans","Segoe UI",sans-serif;fill:var(--pine);paint-order:stroke;stroke:var(--soft);stroke-width:5px;pointer-events:none}
 @media(max-width:860px){.plan{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><div class="wrap"><nav><a href="../../">All projects</a></nav><h1>Cairo Metro route finder</h1>

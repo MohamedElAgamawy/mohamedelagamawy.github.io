@@ -1,0 +1,10 @@
+// Run with: node ciphers/test.ts
+import assert from "node:assert/strict"; import { autokey, breakCaesar, caesar, hill, inverse, railFence, vigenere } from "./src/ciphers.ts"; import { block, decrypt, differ, encrypt } from "./src/des.ts";
+for (const [t, k, c] of [["0123456789abcdef", "133457799bbcdff1", "85e813540f0ab405"], ["596f7572206c6970", "0e329232ea6d0d73", "c0999fdde378d7ed"], ["6d6573736167652e", "38627974656b6579", "7cf45e129445d451"], ["8000000000000000", "0101010101010101", "95f8a5e5dd31d900"]]) { assert.equal(block(t, k).out, c); assert.equal(block(c, k, true).out, t); }
+assert.equal(vigenere("wearediscoveredsaveyourself", "deceptive").toUpperCase(), "ZICVTWQNGRZGVTWAVZHCQYGLMGJ"); assert.equal(autokey("wearediscoveredsaveyourself", "deceptive").toUpperCase(), "ZICVTWQNGKZEIIGASXSTSLVVWLA");
+assert.equal(hill("TFJJZX", "GYBNQKURP", true), "HELLOX"); assert.equal(hill("ACT", "GYBNQKURP"), "POH"); assert.equal(hill("CAT", "GYBNQKURP"), "FIN"); assert.deepEqual(inverse([[5, 8], [17, 3]]), [[9, 2], [1, 15]]); assert.throws(() => hill("HELLO", "AAAA"), /undone/);
+assert.equal(railFence("WEAREDISCOVEREDFLEEATONCE", 3), "WECRLTEERDSOEEFEAOCAIVDEN"); assert.equal(caesar("Hello, World!", 3), "Khoor, Zruog!");
+const T = "Meet me at the citadel, just after sunset. Bring the map!"; for (let i = 0; i < 26; i++) { assert.equal(caesar(caesar(T, i), i, true), T); assert.equal(breakCaesar(caesar(T, i)).text, T); }
+for (const s of ["", "a", "12345678", "مرحبا بالقاهرة", T]) assert.equal(decrypt(encrypt(s, "k3y-2027"), "k3y-2027"), s);
+for (const n of [2, 3, 5, 9, 90]) assert.equal(railFence(railFence(T, n), n, true), T); for (const k of ["Nile", "CAIRO", "z"]) { assert.equal(vigenere(vigenere(T, k), k, true), T); assert.equal(autokey(autokey(T, k), k, true), T); }
+assert.throws(() => encrypt("a", "short"), /8 characters/); assert.throws(() => decrypt("zz", "k3y-2027"), /Encode/); assert(differ(block("0000000000000000", "133457799bbcdff1").out, block("8000000000000000", "133457799bbcdff1").out) > 20); console.log("Ciphers: all checks passed");
