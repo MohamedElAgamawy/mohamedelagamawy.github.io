@@ -1,7 +1,7 @@
 // Every text on the home page in English and Egyptian Arabic. Project texts are in projects.ts.
 export const WORDS: Record<string, [string, string]> = {
   title: ["Mohamed El Agamawy, software test engineer", "محمد العجماوي، مهندس اختبار برمجيات"], name: ["Mohamed El Agamawy", "محمد العجماوي"], projects: ["Projects", "المشاريع"], experience: ["Experience", "الخبرة"], lang: ["العربية", "English"], dark: ["Dark mode", "الوضع الداكن"], light: ["Light mode", "الوضع الفاتح"],
-  role: ["Senior Software Test Engineer in Cairo", "مهندس اختبار برمجيات أول في القاهرة"], intro: ["I test software for a living, and I build it too. Every project on this page runs in your browser, so try them.", "شغلي هو اختبار البرمجيات، وبابنيها كمان. كل مشروع في الصفحة دي شغال في المتصفح، فجرّبها."], hire: ["Hire me on Upwork", "تعاقد معايا على Upwork"],
+  role: ["Senior Software Test Engineer in Cairo", "مهندس اختبار برمجيات أول في القاهرة"], intro: ["I test software for a living, and I build it too. Every project on this page runs in your browser, so try them.", "شغلي هو اختبار البرمجيات، وبابنيها كمان. كل مشروع في الصفحة دي شغال في المتصفح، فجرّبها."], mail: ["Email", "الإيميل"], hire: ["Hire me on Upwork", "تعاقد معايا على Upwork"],
   uh: ["Projects", "المشاريع"], mh: ["More projects", "مشاريع كمان"], grad: ["Graduation project", "مشروع التخرج"],
   th: ["Testing and Python", "اختبارات وPython"], tp: ["Samples of the work I offer. They aren’t client projects.", "نماذج من الشغل اللي باقدمه، ومش مشاريع لعملاء."], src: ["See the code", "شوف الكود"],
   gh: ["Latest on GitHub", "آخر حاجة على GitHub"], gp: ["This list updates itself.", "القايمة دي بتتحدث لوحدها."], gall: ["All my repositories", "كل مشاريعي على GitHub"],
