@@ -13,7 +13,10 @@ My projects, all running in your browser: **https://mohamedelagamawy.github.io**
 | [Museum desk](https://mohamedelagamawy.github.io/demos/museum/) | Sell tickets and check them at the door | [museum-desk](https://github.com/MohamedElAgamawy/museum-desk) |
 | [Logic lab](https://mohamedelagamawy.github.io/demos/logic-lab/) | Build circuits and watch the signals | [logic-lab](https://github.com/MohamedElAgamawy/logic-lab) |
 | [FCIS Gym](https://mohamedelagamawy.github.io/demos/gym/) | Load a 3D barbell, book classes | [fcis-gym](https://github.com/MohamedElAgamawy/fcis-gym) |
-| [Fable search](https://mohamedelagamawy.github.io/demos/search/), [Frogger 3D](https://mohamedelagamawy.github.io/demos/games/), [image resizer](https://mohamedelagamawy.github.io/demos/resize/), [cipher lab](https://mohamedelagamawy.github.io/demos/ciphers/) | Search, play, resize, encode | [more-projects](https://github.com/MohamedElAgamawy/more-projects) |
+| [Fable search](https://mohamedelagamawy.github.io/demos/search/) | Search | [fable-search](https://github.com/MohamedElAgamawy/fable-search) |
+| [Frogger 3D](https://mohamedelagamawy.github.io/demos/games/) | Play | [frogger-3d](https://github.com/MohamedElAgamawy/frogger-3d) |
+| [Image resizer](https://mohamedelagamawy.github.io/demos/resize/) | Resize | [image-resizer](https://github.com/MohamedElAgamawy/image-resizer) |
+| [Cipher lab](https://mohamedelagamawy.github.io/demos/ciphers/) | Encode | [cipher-lab](https://github.com/MohamedElAgamawy/cipher-lab) |
 | [Catering order](https://mohamedelagamawy.github.io/demos/food-order/) | Order a meal and see the receipt | [food-catering-java](https://github.com/MohamedElAgamawy/food-catering-java) |
 
 ## Testing and Python
