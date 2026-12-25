@@ -12,3 +12,4 @@ dl{display:grid;gap:28px}dt{color:var(--white);font-weight:650;font-size:1.150re
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;height:auto;min-height:0;padding:40px 0 0}nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0}nav :is(a:hover,[aria-current]){padding:0}main{padding-top:72px}section{margin-bottom:80px}}
 @media(max-width:520px){li{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 0 44px}.mail{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a{transition:none}}
+.address{margin-top:12px;font-size:1.150rem;overflow-wrap:anywhere}
