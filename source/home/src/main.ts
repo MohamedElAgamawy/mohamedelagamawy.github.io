@@ -12,7 +12,3 @@ function speak(on: boolean) {
 }
 $("#lang").onclick = () => { speak(!ar); keep("lang", ar ? "ar" : "en"); };
 let first: string | null = null; try { first = localStorage.getItem("lang"); } catch { /* Private window. */ } speak(location.hash === "#ar" || first === "ar");
-/** Marks the part of the page you're reading in the menu. */
-const links = [...document.querySelectorAll<HTMLAnchorElement>("nav a")];
-const seen = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) links.forEach(a => { if (a.hash === `#${e.target.id}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }), { rootMargin: "-30% 0px -60%" });
-document.querySelectorAll("main section[id]").forEach(s => seen.observe(s));
