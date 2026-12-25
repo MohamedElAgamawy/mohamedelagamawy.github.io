@@ -16,7 +16,7 @@ bus("auc", "AUC New Cairo", 30.0187, 31.5003); bus("90", "90th Street", 30.0287,
 bus("pyramids", "The Pyramids", 29.9792, 31.1342); bus("haram", "Haram Street", 29.9965, 31.15); bus("giza", "Giza Square", 30.011, 31.208); bus("dokki", "Dokki Square", 30.0382, 31.2118); bus("hosary", "Hosary Square, 6th of October", 29.9722, 30.9438); bus("zayed", "Sheikh Zayed", 30.028, 31.015); bus("gameat", "Gameat El-Dowal Street", 30.054, 31.201); bus("agouza", "Agouza", 30.057, 31.212);
 bus("degla", "Degla, Maadi", 29.9602, 31.27); bus("citadel", "The Citadel", 30.0299, 31.2611); bus("khan", "Khan El-Khalili", 30.0477, 31.2623); bus("mokattam", "Mokattam", 30.0106, 31.3009); bus("zamalek", "Zamalek", 30.0609, 31.2197); bus("imbaba", "Imbaba", 30.0758, 31.2076); bus("shams", "Ain Shams", 30.1311, 31.319);
 
-const METRO = { 1: "#1f6fd6", 2: "#d3263a", 3: "#16894f" } as const;
+const METRO = { 1: "#1f6fd6", 2: "#d3263a", 3: "#137a45" } as const;
 /** The metro lines are real. The bus lines are samples, made for this demo. */
 export const LINES: Service[] = [
   ...SERVICES.map(s => ({ id: s.id, kind: "metro" as const, name: `Line ${s.line}`, color: METRO[s.line], stops: s.stops })),

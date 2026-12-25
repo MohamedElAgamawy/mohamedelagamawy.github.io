@@ -4,7 +4,7 @@
 .plan{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:40px;align-items:start}
 .pair{display:grid;gap:16px}.opts{display:flex;gap:20px;border:0;padding:0;margin:0}.opts label{display:flex;align-items:center;gap:8px;font-weight:400}.opts input{width:18px;height:18px;accent-color:var(--deep)}
 #sum{font:650 1.6rem/1.2 "Alexandria",sans-serif;letter-spacing:-.03em}
-.leg{--c:#999;border-inline-start:7px solid var(--c);padding:2px 0 14px 18px;margin-top:14px}.leg h3{font-size:1.25rem}.leg p{margin:4px 0}
+.leg{--c:#999;border-inline-start:7px solid var(--c);padding:2px 0 14px 18px;margin-top:14px}.leg h2{font-size:1.25rem;font-weight:700}.leg p{margin:4px 0}
 .leg summary{cursor:pointer;font-weight:600;padding:4px 0}.leg ol{margin:4px 0 0;padding-inline-start:20px}
 .l1{--c:#2c6fbb}.l2{--c:#d1202f}.l3{--c:#2f9e44}
 #map{background:var(--soft);border-radius:28px;padding:10px}#map svg{display:block;width:100%;height:auto}
@@ -37,7 +37,7 @@ function go(){const a=find($("#from").value),b=find($("#to").value),sum=$("#sum"
  if(!a||!b){sum.className="bad";sum.textContent=`Choose a station from the list for “${!a?"From":"To"}”.`;return}
  if(a===b){sum.textContent="You’re already there.";return}
  const t=findTrip(a,b,$("[name=prefer]:checked").value),n=(c,w)=>`${c||"no"} ${w}${c===1?"":"s"}`;sum.textContent=`${n(t.stops,"stop")}, ${n(t.changes,"change")}`;
- t.legs.forEach((l,i)=>{const d=document.createElement("div");d.className="leg l"+l.line;const h=document.createElement("h3");h.textContent=`${i?"Change to":"Take"} Line ${l.line}`;const p=document.createElement("p");p.textContent=`From ${name(l.stations[0])} towards ${l.towards.map(name).join(" or ")}. Get off at ${name(l.stations.at(-1))}.`;
+ t.legs.forEach((l,i)=>{const d=document.createElement("div");d.className="leg l"+l.line;const h=document.createElement("h2");h.textContent=`${i?"Change to":"Take"} Line ${l.line}`;const p=document.createElement("p");p.textContent=`From ${name(l.stations[0])} towards ${l.towards.map(name).join(" or ")}. Get off at ${name(l.stations.at(-1))}.`;
   const m=document.createElement("details"),s=document.createElement("summary"),o=document.createElement("ol");s.textContent=n(l.stations.length-1,"stop");o.append(...l.stations.slice(1).map(x=>{const e=document.createElement("li");e.textContent=name(x);return e}));m.append(s,o);d.append(h,p,m);box.append(d);el("path",{d:line(l.stations),class:"on l"+l.line},layer)});
  [a,b,...t.legs.slice(1).map(l=>l.stations[0])].forEach((i,q)=>{const[x,y]=at(i),r=x>W-230;if(q<2)dots[i].classList.add("end");el("text",{x:r?x-14:x+14,y:y+6,"text-anchor":r?"end":"start"},labels).textContent=name(i)})}
 $("#f").onsubmit=e=>{e.preventDefault();go()};document.querySelectorAll("[name=prefer]").forEach(r=>r.onchange=go);$("#swap").onclick=()=>{const a=$("#from").value;$("#from").value=$("#to").value;$("#to").value=a;go()};go();
