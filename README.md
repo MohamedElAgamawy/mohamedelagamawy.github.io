@@ -26,10 +26,6 @@ My projects, all running in your browser: **https://mohamedelagamawy.github.io**
 | [Bike repair booking](https://mohamedelagamawy.github.io/demos/bike-repair/) | A booking page and its bug report | [`demos/bike-repair`](demos/bike-repair) |
 | [Metro route finder](https://mohamedelagamawy.github.io/demos/metro/) | Which line to take and where to change | [`demos/metro`](demos/metro) |
 
-## The site can test itself
-
-The button on the home page runs nine checks on these projects in your browser. They use the same rules as the projects, or open the real page.
-
 ## How it's put together
 
 `source/` holds the home page and the apps, in React and TypeScript, built with Vite. Everything outside it is what GitHub Pages serves. The Python projects run in the browser with Pyodide.
