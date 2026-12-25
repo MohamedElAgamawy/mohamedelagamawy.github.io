@@ -1,0 +1,30 @@
+@font-face{font-family:"Instrument Sans";src:url(lib/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url(lib/fonts/readex-pro-arabic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E}
+:root{--leaf:#d9e8cf;--pine:#10382b;--deep:#10382b;--moss:#3c6b4f;--lime:#a9e68a;--paper:#fff;--soft:#f6faf3;--red:#c4283c;--rule:#c3d3bb;color-scheme:light}
+[data-theme=dark]{--leaf:#17352a;--pine:#e2efda;--deep:#0a2119;--moss:#7fae90;--paper:#0f271e;--soft:#132e24;--red:#ff8b97;--rule:#2f5444;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--pine);font:400 1.0625rem/1.55 "Instrument Sans","Readex Pro","Segoe UI",sans-serif}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-stretch:78%;font-weight:700;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5.2rem)}h2{font-size:clamp(2rem,4.2vw,3rem)}h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:.18em}
+:is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-block;font:600 1rem/1.1 "Instrument Sans","Readex Pro","Segoe UI",sans-serif;padding:14px 20px;border:2px solid var(--deep);border-radius:4px;background:var(--deep);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1c5441;border-color:#1c5441}[data-theme=dark] .btn:not(.quiet){background:var(--lime);border-color:var(--lime);color:#10382b}[data-theme=dark] .btn:not(.quiet):hover{background:#c2f3a9;border-color:#c2f3a9}
+.btn.quiet{background:transparent;color:var(--pine);border-color:var(--pine)}.btn.quiet:hover{background:var(--leaf)}
+.btn:disabled{opacity:.6;cursor:progress}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.switch{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Demo pages */
+.top{background:var(--leaf);padding:20px 0 36px}.top nav{margin-bottom:34px;display:flex;justify-content:space-between;gap:20px}.top p{margin-top:14px;font-size:1.125rem}
+.tool{padding:40px 0 72px;display:grid;gap:40px}.tool>*,.two>*{min-width:0}.stack{display:grid;gap:14px;align-content:start}.stack>*{min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+label{display:grid;gap:6px;font-weight:600}input,textarea,select{font:400 1rem/1.4 "Instrument Sans","Readex Pro","Segoe UI",sans-serif;color:inherit;width:100%;padding:11px 12px;border:2px solid var(--moss);border-radius:4px;background:var(--paper)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.975rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600}
+.status{min-height:1.6em}.bad{color:var(--red)}footer{background:var(--leaf);padding:30px 0}
+.result{background:var(--deep);color:#fff;padding:24px;border-radius:4px;display:grid;gap:10px;align-content:start}.result pre{margin:0;white-space:pre-wrap;font:inherit}.result .btn.quiet{color:#fff;border-color:#7ea392}.result .btn.quiet:hover{background:#1c5441}
+.counts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0}.counts div{display:flex;flex-direction:column-reverse}.counts dd{margin:0;font-size:2.4rem;font-weight:700;font-stretch:78%;line-height:1}
+@media(max-width:800px){.two{grid-template-columns:1fr}}

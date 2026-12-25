@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cairo Metro route finder</title><meta name="description" content="Choose two Cairo Metro stations and see which lines to take and where to change.">
+<link rel="icon" href="../../icon.svg"><script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><style>
+.plan{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:40px;align-items:start}
+.pair{display:grid;gap:14px}.opts{display:flex;gap:20px;border:0;padding:0;margin:0}.opts label{display:flex;align-items:center;gap:8px;font-weight:400}.opts input{width:18px;height:18px;accent-color:var(--pine)}
+#sum{font-size:1.5rem;font-weight:700;font-stretch:78%}
+.leg{--c:#999;border-inline-start:8px solid var(--c);padding:2px 0 14px 18px;margin-top:14px}.leg h3{font-size:1.25rem}.leg p{margin:4px 0}
+.leg summary{cursor:pointer;font-weight:600;padding:4px 0}.leg ol{margin:4px 0 0;padding-inline-start:20px}
+.l1{--c:#2c6fbb}.l2{--c:#d1202f}.l3{--c:#2f9e44}
+#map{background:var(--soft);border:1px solid var(--rule);border-radius:6px}#map svg{display:block;width:100%;height:auto}
+#map path{fill:none;stroke:var(--c);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}#map .base{opacity:.32}#map .on{stroke-width:12}
+#map circle{fill:var(--paper);stroke:var(--pine);stroke-width:2;cursor:pointer}#map circle:hover,#map circle.end{fill:var(--red)}#map text{font:600 17px "Instrument Sans","Segoe UI",sans-serif;fill:var(--pine);paint-order:stroke;stroke:var(--soft);stroke-width:5px;pointer-events:none}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="wrap"><nav><a href="../../">All projects</a></nav><h1>Cairo Metro route finder</h1>
+<p>Choose where you are and where you’re going. You can also click two stations on the map.</p></div></header>
+<main class="wrap tool"><div class="plan"><section class="stack">
+<form class="pair" id="f"><label>From<input id="from" list="names" autocomplete="off" value="Maadi"></label><label>To<input id="to" list="names" autocomplete="off" value="Kit Kat"></label><datalist id="names"></datalist>
+<fieldset class="opts"><legend class="sr">Prefer</legend><label><input type="radio" name="prefer" value="stops" checked>Fewest stops</label><label><input type="radio" name="prefer" value="changes">Fewest changes</label></fieldset>
+<div class="actions"><button class="btn">Find the route</button><button class="btn quiet" type="button" id="swap">Swap</button></div></form>
+<div id="out" aria-live="polite"><p id="sum"></p><div id="legs"></div></div></section>
+<div id="map"></div></div></main>
+<footer><div class="wrap"><p>A new web version, made with AI assistance, of the idea behind my graduation project: an Android app that finds routes across Cairo’s public transport. The app was built by a team, and this page shares no code with it. Station order comes from Wikipedia and map positions from Wikidata, checked in December 2026. This isn’t an official metro service.</p></div></footer>
+<script type="module">
+import{STATIONS,SERVICES}from"./network.js";import{findTrip}from"./route.js";
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg",name=i=>STATIONS[i][0],norm=s=>s.toLowerCase().normalize("NFKD").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/[^a-z\u0621-\u064a]/g,"");
+const ids=Object.keys(STATIONS),alias={helwanuniversity:"capital-university",mubarak:"al-shohadaa"};
+const find=t=>{const n=norm(t);return n?alias[n]??ids.find(i=>STATIONS[i].slice(0,2).some(x=>norm(x)===n))??(()=>{const m=ids.filter(i=>STATIONS[i].slice(0,2).some(x=>norm(x).startsWith(n)));return m.length===1?m[0]:undefined})():undefined};
+$("#names").append(...ids.slice().sort((a,b)=>name(a).localeCompare(name(b))).map(i=>{const o=document.createElement("option");o.value=name(i);o.label=STATIONS[i][1];return o}));
+const W=900,xs=ids.map(i=>STATIONS[i][2]),ys=ids.map(i=>STATIONS[i][3]),x0=Math.min(...xs),y1=Math.max(...ys),k=(W-150)/(Math.max(...xs)-x0),ky=k*1.155,H=(y1-Math.min(...ys))*ky+80;
+const at=i=>[50+(STATIONS[i][2]-x0)*k,40+(y1-STATIONS[i][3])*ky],line=s=>"M"+s.map(i=>at(i).map(n=>n.toFixed(1)).join(" ")).join("L");
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const q in a)e.setAttribute(q,a[q]);p.append(e);return e};
+const svg=el("svg",{viewBox:`0 0 ${W} ${H.toFixed()}`,role:"img","aria-label":"Map of the Cairo Metro"},$("#map"));SERVICES.forEach(s=>el("path",{d:line(s.stops),class:"base l"+s.line},svg));const layer=el("g",{},svg),dots={};
+ids.forEach(i=>{const[x,y]=at(i),c=el("circle",{cx:x,cy:y,r:7},svg);el("title",{},c).textContent=name(i)+", "+STATIONS[i][1];c.onclick=()=>pick(i);dots[i]=c});const labels=el("g",{},svg);
+let first=null;function pick(i){if(first&&first!==i){$("#from").value=name(first);$("#to").value=name(i);first=null;go()}else{first=i;Object.values(dots).forEach(d=>d.classList.remove("end"));dots[i].classList.add("end");$("#sum").textContent=`From ${name(i)}. Now click where you’re going.`;$("#legs").replaceChildren()}}
+function go(){const a=find($("#from").value),b=find($("#to").value),sum=$("#sum"),box=$("#legs");box.replaceChildren();layer.replaceChildren();labels.replaceChildren();Object.values(dots).forEach(d=>d.classList.remove("end"));sum.className="";first=null;
+ if(!a||!b){sum.className="bad";sum.textContent=`Choose a station from the list for “${!a?"From":"To"}”.`;return}
+ if(a===b){sum.textContent="You’re already there.";return}
+ const t=findTrip(a,b,$("[name=prefer]:checked").value),n=(c,w)=>`${c||"no"} ${w}${c===1?"":"s"}`;sum.textContent=`${n(t.stops,"stop")}, ${n(t.changes,"change")}`;
+ t.legs.forEach((l,i)=>{const d=document.createElement("div");d.className="leg l"+l.line;const h=document.createElement("h3");h.textContent=`${i?"Change to":"Take"} Line ${l.line}`;const p=document.createElement("p");p.textContent=`From ${name(l.stations[0])} towards ${l.towards.map(name).join(" or ")}. Get off at ${name(l.stations.at(-1))}.`;
+  const m=document.createElement("details"),s=document.createElement("summary"),o=document.createElement("ol");s.textContent=n(l.stations.length-1,"stop");o.append(...l.stations.slice(1).map(x=>{const e=document.createElement("li");e.textContent=name(x);return e}));m.append(s,o);d.append(h,p,m);box.append(d);el("path",{d:line(l.stations),class:"on l"+l.line},layer)});
+ [a,b,...t.legs.slice(1).map(l=>l.stations[0])].forEach((i,q)=>{const[x,y]=at(i),r=x>W-230;if(q<2)dots[i].classList.add("end");el("text",{x:r?x-14:x+14,y:y+6,"text-anchor":r?"end":"start"},labels).textContent=name(i)})}
+$("#f").onsubmit=e=>{e.preventDefault();go()};document.querySelectorAll("[name=prefer]").forEach(r=>r.onchange=go);$("#swap").onclick=()=>{const a=$("#from").value;$("#from").value=$("#to").value;$("#to").value=a;go()};go();
+</script></body></html>

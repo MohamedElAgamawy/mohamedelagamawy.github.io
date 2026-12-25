@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sidestand, bicycle repair at your door</title>
+<meta name="description" content="Demo landing page for a fictional mobile bicycle repair service.">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--petrol:#0d4650;--sky:#d5e8ec;--yellow:#f7c531;--red:#c93a2b;--white:#fff;--ink:#12292e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 1.125rem/1.55 "Familjen Grotesk","Trebuchet MS",sans-serif;color:var(--ink);background:var(--white)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.demo{background:var(--petrol);color:#fff;font-size:.95rem;padding:8px 0}
+.hero{background:var(--sky);padding:28px 0 0;overflow:hidden}
+.brand{font-weight:700;font-size:1.35rem;margin:0}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1;letter-spacing:-.035em;margin:40px 0 16px;max-width:12ch}
+h2{font-size:clamp(1.8rem,4vw,2.75rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}
+.lead{max-width:44ch;margin:0 0 12px}
+.stage{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;align-items:end}
+svg{width:100%;height:auto;display:block}
+.part{cursor:pointer;outline:none}.part .hit{fill:transparent;stroke:transparent;stroke-width:26}
+.part .ln{fill:none;stroke:var(--petrol);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.part .thin{stroke-width:2}.part:hover .ln{stroke:#17717f}
+.part.on .ln{stroke:var(--red)}.part:focus-visible .hit{stroke:var(--yellow);stroke-opacity:.75}
+.quote{background:var(--yellow);padding:26px 26px 30px;min-height:310px;display:flex;flex-direction:column;align-items:flex-start}
+.quote h2{font-size:1.7rem;margin-bottom:8px}.quote p{margin:0 0 14px}
+.price{font-size:2.6rem;font-weight:700;line-height:1;margin-top:auto!important}
+.btn{display:inline-block;background:var(--petrol);color:#fff;font-family:inherit;font-weight:700;font-size:1.05rem;line-height:1;padding:16px 22px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#08333b}:is(a,button,input,select):focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 28px}
+.chips button{font-family:inherit;font-weight:500;font-size:1rem;line-height:1;padding:13px 16px;border:2px solid var(--petrol);border-radius:99px;background:transparent;color:var(--petrol);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--petrol);color:#fff}
+.visit{padding:88px 0;display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+.visit ol{margin:0;padding-left:1.3em}.visit li{padding:0 0 18px 8px}.visit li::marker{font-weight:700;color:var(--red)}
+.book{background:var(--petrol);color:#fff;padding:72px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:720px}
+label{display:grid;gap:6px;font-weight:500}input,select{font:inherit;width:100%;padding:12px;border:2px solid #fff;border-radius:6px;background:#fff;color:var(--ink)}
+form .btn{background:var(--yellow);color:var(--ink);justify-self:start}form .btn:hover{background:#ffd85e}.book :focus-visible{outline-color:var(--yellow)}
+#msg{grid-column:1/-1;margin:0;min-height:1.6em}footer{padding:28px 0;font-size:1rem}
+@media(max-width:760px){.stage,.visit,form{grid-template-columns:1fr}.stage{gap:12px}h1{margin-top:28px}.quote{min-height:250px;margin-inline:-20px}.visit{padding:56px 0;gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="demo"><div class="wrap">Portfolio demo. Sidestand is a fictional business and the prices are examples.</div></div>
+<header class="hero"><div class="wrap">
+<p class="brand">Sidestand</p>
+<h1>Point to what’s broken.</h1>
+<p class="lead">We bring the workshop to your door. Choose a part of the bike to see what the repair costs and how long it takes.</p>
+<div class="stage">
+<svg viewBox="0 0 720 440" role="group" aria-label="Bicycle. Choose a part.">
+<g class="part" data-p="wheels"><circle class="ln" cx="165" cy="290" r="118"/><circle class="ln" cx="555" cy="290" r="118"/><path class="ln thin" d="M165 172V408M47 290H283M82 207L248 373M82 373L248 207M555 172V408M437 290H673M472 207L638 373M472 373L638 207"/><circle class="hit" cx="165" cy="290" r="118"/><circle class="hit" cx="555" cy="290" r="118"/></g>
+<g class="part" data-p="frame"><path class="ln" d="M165 290L270 140H480L330 290ZM330 290L255 105M555 290L470 90"/><path class="hit" d="M165 290L270 140H480L330 290M555 290L470 90"/></g>
+<g class="part" data-p="chain"><circle class="ln" cx="330" cy="290" r="34"/><path class="ln" d="M330 256L165 274M330 324L165 306M330 290L362 352M346 352H380"/><circle class="hit" cx="330" cy="290" r="36" style="fill:#0000"/><path class="hit" d="M330 256L165 274M330 324L165 306M330 290L362 352"/></g>
+<g class="part" data-p="brakes"><path class="ln" d="M470 90L452 62H510Q540 64 532 92M500 78L528 112M522 176L548 164"/><path class="hit" d="M452 62H510Q540 64 532 92M522 176L548 164"/></g>
+<g class="part" data-p="saddle"><path class="ln" d="M212 98Q255 84 306 104"/><path class="hit" d="M212 98Q255 84 306 104"/></g>
+</svg>
+<section class="quote" aria-live="polite"><h2 id="qn"></h2><p id="qd"></p><p class="price" id="qp"></p><p id="qt"></p><a class="btn" href="#book">Book this repair</a></section>
+</div>
+<div class="chips" role="group" aria-label="Bike parts"></div>
+</div></header>
+<main>
+<section class="wrap visit"><h2>What happens when we visit</h2><ol>
+<li>You choose the repair and a day. We confirm the time by phone.</li>
+<li>The mechanic checks the whole bike and tells you if anything else needs work.</li>
+<li>You agree the price before the repair starts, then test the bike before paying.</li></ol></section>
+<section class="book" id="book"><div class="wrap"><h2>Book a visit</h2>
+<form novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Repair<select name="repair"></select></label><label>Day<input name="day" type="date" required></label>
+<button class="btn">Book visit</button><p id="msg" role="status"></p></form></div></section></main>
+<footer class="wrap">Design and code sample. The form does not send or store anything.</footer>
+<script>
+const P={wheels:["Wheels and tyres","New inner tube, tyre check and wheel straightening.",250,"About 40 minutes"],chain:["Chain and pedals","Clean, adjust and oil. A new chain costs extra.",320,"About 50 minutes"],brakes:["Brakes and handlebar","New pads, cable adjustment and a safety test.",280,"About 35 minutes"],frame:["Frame and fork","A crack and alignment check, with written advice.",200,"About 30 minutes"],saddle:["Saddle","Height and angle fitting, or a replacement clamp.",120,"About 15 minutes"]};
+const $=s=>document.querySelector(s),chips=$(".chips"),sel=$("select");
+for(const k in P){const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=P[k][0];b.onclick=()=>pick(k);chips.append(b);sel.add(new Option(P[k][0],k))}
+function pick(k){const[n,d,c,t]=P[k];$("#qn").textContent=n;$("#qd").textContent=d;$("#qp").textContent="EGP "+c;$("#qt").textContent=t;sel.value=k;
+document.querySelectorAll(".part").forEach(e=>{const on=e.dataset.p===k;e.classList.toggle("on",on);e.setAttribute("aria-pressed",on)});
+chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))}
+document.querySelectorAll(".part").forEach(e=>{e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label",P[e.dataset.p][0]);e.onclick=()=>pick(e.dataset.p);e.onkeydown=v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();pick(e.dataset.p)}}});
+sel.onchange=()=>pick(sel.value);
+const n=new Date(),today=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);$("[name=day]").min=today;
+$("form").onsubmit=e=>{e.preventDefault();const f=e.target,m=$("#msg");let bad=null,t="";
+if(!f.elements.name.value.trim()){bad=f.elements.name;t="Enter your name."}
+else if(!/^\+?\d{8,15}$/.test(f.phone.value.replace(/[\s()-]/g,""))){bad=f.phone;t="Enter a phone number with 8 to 15 digits."}
+else if(!f.day.value||f.day.value<today){bad=f.day;t="Choose today or a later date."}
+if(bad){m.textContent=t;bad.focus();return}
+m.textContent="Demo booking complete. On a live site, this request would go to the shop."};
+pick("wheels");
+</script></body></html>

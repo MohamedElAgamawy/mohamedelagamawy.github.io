@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inquiry sorter: test it with your own message</title><meta name="description" content="Write a customer message and see how the Python script sorts it and drafts a reply.">
+<link rel="icon" href="../../icon.svg"><script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><style>.bar{display:flex;flex-wrap:wrap;gap:8px}.bar .btn{padding:11px 14px}</style></head><body>
+<header class="top"><div class="wrap"><nav><a href="../../">All projects</a></nav><h1>Inquiry sorter</h1>
+<p>Write a message as if you were a customer. The script picks a topic and drafts a reply, or hands it to a person when it isn't sure.</p></div></header>
+<main class="wrap tool"><section class="two"><form class="stack" id="f">
+<label>Name<input name="name" value="Karim"></label><label>Email<input name="email" value="karim@example.com"></label>
+<label>Message<textarea name="message" rows="4">My order ORD-1044 has not arrived. Where is it?</textarea></label>
+<div class="bar" id="tries"></div><div><button class="btn">Sort this message</button></div><p class="status" id="msg" role="status">The first run also downloads Python.</p></form>
+<div class="result" aria-live="polite"><h3 id="topic">Result</h3><p id="action">Sort a message to see what happens to it.</p><pre id="draft"></pre></div></section>
+<section class="stack"><h2>The code</h2><p><a href="sort_inquiries.py">sort_inquiries.py</a> does the sorting on this page. It uses keyword rules, not an AI model, and never sends anything. Its tests are in <a href="test_sort_inquiries.py">test_sort_inquiries.py</a>.</p></section></main>
+<footer><div class="wrap"><p>Demo project made with AI assistance and made-up data. Everything runs in your browser, and nothing you type is sent anywhere.</p></div></footer>
+<script type="module">
+import{startPython}from"../python.js";
+const $=s=>document.querySelector(s),msg=$("#msg");let ready;
+const python=()=>ready??=startPython(["sort_inquiries.py"]).catch(e=>{ready=null;throw e});
+[["Ask for a price","How much would 20 desk lamps cost for our office?"],["Mention a lawyer","This is unacceptable. I will contact my lawyer if nobody answers today."],["Ask two things","I want a refund for order ORD-1102 and a quote for a new desk."]].forEach(([t,m])=>{const b=document.createElement("button");b.type="button";b.className="btn quiet";b.textContent=t;b.onclick=()=>{$("textarea").value=m;$("#f").requestSubmit()};$("#tries").append(b)});
+$("#f").onsubmit=async e=>{e.preventDefault();const b=$("#f .btn:not(.quiet)");b.disabled=true;msg.className="status";msg.textContent="Loading Python and sorting…";
+try{const py=await python();py.globals.set("row_json",JSON.stringify({id:"1",...Object.fromEntries(new FormData($("#f")))}));
+const r=JSON.parse(py.runPython("import json, sort_inquiries as s\njson.dumps(s.triage(json.loads(row_json)))"));
+$("#topic").textContent=r.topic==="Unknown"?"Topic not clear":r.topic;$("#action").textContent=r.reason?`A person must answer this one. ${r.reason}.`:"Draft ready for a person to approve:";$("#draft").textContent=r.draft_reply;msg.textContent=""}
+catch(x){console.error(x);msg.className="status bad";msg.textContent="Python didn't load. Check your connection and try again."}b.disabled=false};
+</script></body></html>

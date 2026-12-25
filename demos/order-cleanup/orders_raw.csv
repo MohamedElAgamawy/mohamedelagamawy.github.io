@@ -1,0 +1,316 @@
+﻿Order ID,Order Date,Customer,Email,City,Product,Qty,Unit Price,Status
+ORD-1209,27/06/2026,  DINA DEMO,dina.demo@example.com,ALEXANDRIA ,Office Chair,1,"3,200",Delivered
+ORD-1208,2026-04-06,Dina Test,Dina.Test@EXAMPLE.com ,mansoura,cable tray, 2,280,Delivered
+ORD-1062,28 May 2026,Tarek Sample,tarek.sample@example.com,Alexandria,cable tray,2 pcs,280,DELIVERED
+ORD-1142,2026-03-01,Salma Test,Salma.Test@EXAMPLE.com ,El Giza,STANDING DESK , 4,8900,Pending
+ORD-1168,2026-05-26,  OMAR EXAMPLE,omar.example@example.com,Alexandria,standing desk,2,8900,delivered 
+ORD-1097,2026-02-15,  YOUSSEF TEST,Youssef.Test@EXAMPLE.com ,Alexandria,desk lamp, 1,450,Pending
+ORD-1216,2026-01-06,  MONA SAMPLE,mona.sample@example.com,Giza,Monitor Arm,2,1450,canceled
+ORD-1009,14/03/2026,Hana Example,hana.example@example.com,Mansoura,Desk Lamp,2 pcs,450,Delivered
+ORD-1245,2026-01-01,  MONA PLACEHOLDER,mona.placeholder@example.com,Al Qahira,cable tray,2,EGP 280.00,Delivered
+ORD-1231,05/06/2026,Mona Sample,Mona.Sample@EXAMPLE.com ,Al Qahira,DESK LAMP , 1,EGP 450.00,canceled
+ORD-1256,21 May 2026,Tarek Placeholder,Tarek.Placeholder@EXAMPLE.com ,Alexandria,DESK LAMP ,1 pcs,450,canceled
+ORD-1122,2026-06-01,  TAREK PLACEHOLDER,tarek.placeholder@example.com,giza,Standing Desk,2,"8,900",Delivered
+ORD-1129,2026-03-13,  OMAR TEST,Omar.Test@EXAMPLE.com ,El Giza,MONITOR ARM ,1 pcs,"EGP 1,450.00",Delivered
+ORD-1017,2026-05-13,mona  sample ,mona.sample@example.com,ALEXANDRIA ,Cable Tray, 1,EGP 280.00,Cancelled
+ORD-1295,03 May 2026,  ALI SAMPLE,ali.sample@example.com,giza,Office Chair, 1,3200,Delivered
+ORD-1065,01 Mar 2026,  ALI DEMO,Ali.Demo@EXAMPLE.com ,Cairo,Standing Desk,1 pcs,"8,900",canceled
+ORD-1201,21 Feb 2026,Ali Placeholder,Ali.Placeholder@EXAMPLE.com ,ALEXANDRIA ,STANDING DESK , 4,"8,900",Delivered
+ORD-1140,05/05/2026,Hana Placeholder,Hana.Placeholder@EXAMPLE.com ,Mansoura,Desk Lamp, 3,EGP 450.00,Delivered
+ORD-1203,09/06/2026,ali  demo ,Ali.Demo@EXAMPLE.com ,ALEXANDRIA ,monitor arm,4 pcs,"EGP 1,450.00",delivered 
+ORD-1180,11 May 2026,  SALMA TEST,salma.test@example.com,Alex,Desk Lamp,4 pcs,450,Delivered
+ORD-1006,28 May 2026,  NOUR PLACEHOLDER,Nour.Placeholder@EXAMPLE.com ,Cairo,MONITOR ARM ,1 pcs,1450,Delivered
+ORD-1127,09/02/2026,Omar Example,omar.example@example.com,Alexandria,cable tray, 2,280,Delivered
+ORD-1147,17 Apr 2026,  SALMA EXAMPLE,Salma.Example@EXAMPLE.com ,El Mansoura,DESK LAMP ,4,EGP 450.00,delivered 
+ORD-1234,08/03/2026,  OMAR DEMO,omar.demo@example.com,El Giza,office chair,1,3200,Pending
+ORD-1050,22/06/2026,  YOUSSEF EXAMPLE,Youssef.Example@EXAMPLE.com ,cairo ,cable tray,1,EGP 280.00,Delivered
+ORD-1165,2026-05-03,Dina Placeholder,dina.placeholder@example.com,El Giza,office chair,1 pcs,"3,200",canceled
+ORD-1276,30 Jun 2026,youssef  placeholder ,Youssef.Placeholder@EXAMPLE.com ,giza,Standing Desk, 1,"EGP 8,900.00",Delivered
+ORD-1130,06 Feb 2026,Nour Placeholder,Nour.Placeholder@EXAMPLE.com ,Mansoura,MONITOR ARM , 1,"1,450",Pending
+ORD-1155,2026-05-01,Omar Sample,omar.sample@example.com,cairo ,Desk Lamp,2,EGP 450.00,Delivered
+ORD-1277,2026-06-17,Tarek Sample,tarek.sample@example.com,Cairo,OFFICE CHAIR , 2,3200,Cancelled
+ORD-1174,10/01/2026,salma  sample ,salma.sample@example.com,Mansoura,desk lamp,2,450,Delivered
+ORD-1286,10 May 2026,Ali Sample,ali.sample@example.com,CAIRO,Cable Tray,2,280,DELIVERED
+ORD-1198,26 Feb 2026,  OMAR PLACEHOLDER,omar.placeholder@example.com,Alexandria,Cable Tray,2 pcs,280,Delivered
+ORD-1132,04/03/2026,  HANA SAMPLE,Hana.Sample@EXAMPLE.com ,Al Qahira,STANDING DESK , 4,"8,900",Delivered
+ORD-1241,12 Apr 2026,salma  example ,,CAIRO,STANDING DESK , 1,"EGP 8,900.00",delivered 
+ORD-1196,11/05/2026,  SALMA EXAMPLE,salma.example@example.com,CAIRO,monitor arm, 2,"1,450",canceled
+ORD-1176,2026-04-26,  DINA SAMPLE,Dina.Sample@EXAMPLE.com ,Mansoura,Monitor Arm,4,"EGP 1,450.00",canceled
+ORD-1073,2026-03-26,  YOUSSEF SAMPLE,youssef.sample@example.com,Alex,Desk Lamp, 1,450,delivered 
+ORD-1135,2026-02-23,salma  test ,Salma.Test@EXAMPLE.com ,CAIRO,cable tray,4 pcs,EGP 280.00,Delivered
+ORD-1162,31 May 2026,Mona Example,Mona.Example@EXAMPLE.com ,mansoura,OFFICE CHAIR ,4,"3,200",Cancelled
+ORD-1044,22 Jan 2026,ali  placeholder ,Ali.Placeholder@EXAMPLE.com ,ALEXANDRIA ,office chair,3,"EGP 3,200.00",canceled
+ORD-1007,2026-02-08,youssef  test ,Youssef.Test@EXAMPLE.com ,ALEXANDRIA ,desk lamp, 3,EGP 450.00,canceled
+ORD-1069,03/04/2026,hana  sample ,hana.sample@example.com,giza,Desk Lamp,4 pcs,450,Delivered
+ORD-1285,2026-01-24,hana  example ,hana.example@example.com,El Giza,MONITOR ARM ,1,1450,Delivered
+ORD-1189,09/05/2026,Nour Demo,nour.demo@example.com,Giza,DESK LAMP , 1,EGP 450.00,delivered 
+ORD-1059,2026-06-21,Hana Demo,hana.demo@example.com,El Mansoura,Office Chair,3 pcs,"EGP 3,200.00",DELIVERED
+ORD-1268,19 Mar 2026,  ALI EXAMPLE,ali.example@example.com,mansoura,Monitor Arm,1 pcs,"EGP 1,450.00",Cancelled
+ORD-1178,21/06/2026,Omar Placeholder,Omar.Placeholder@EXAMPLE.com ,giza,monitor arm,4 pcs,1450,Delivered
+ORD-1101,10 Jan 2026,  OMAR SAMPLE,Omar.Sample@EXAMPLE.com ,Mansoura,monitor arm,1,"1,450",Delivered
+ORD-1244,26 Jun 2026,  OMAR SAMPLE,omar.sample@example.com,Al Qahira,office chair,2,3200,Delivered
+ORD-1100,07 Jun 2026,  NOUR TEST,nour.test@example.com,ALEXANDRIA ,OFFICE CHAIR ,1,"EGP 3,200.00",Delivered
+ORD-1093,2026-04-10,karim  placeholder ,Karim.Placeholder@EXAMPLE.com ,giza,Office Chair, 3,3200,Delivered
+ORD-1031,2026-01-25,Hana Test,Hana.Test@EXAMPLE.com ,mansoura,office chair,3,"EGP 3,200.00",Delivered
+ORD-1110,22 May 2026,omar  sample ,Omar.Sample@EXAMPLE.com ,El Giza,monitor arm,1,"EGP 1,450.00",Pending
+ORD-1239,03 Jan 2026,  YOUSSEF TEST,Youssef.Test@EXAMPLE.com ,Al Qahira,desk lamp,3 pcs,450,Cancelled
+ORD-1022,2026-01-23,hana  test ,hana.test@example.com,Giza,Monitor Arm,3,"1,450",DELIVERED
+ORD-1074,02 Apr 2026,  NOUR TEST,nour.test@example.com,ALEXANDRIA ,desk lamp,1,EGP 450.00,Delivered
+ORD-1251,21/06/2026,Nour Test,nour.test@example.com,Al Qahira,OFFICE CHAIR ,2,"EGP 3,200.00",Delivered
+ORD-1148,29/03/2026,  HANA EXAMPLE,Hana.Example@EXAMPLE.com ,mansoura,cable tray, 1,EGP 280.00,Cancelled
+ORD-1293,29 Mar 2026,ali  placeholder ,Ali.Placeholder@EXAMPLE.com ,ALEXANDRIA ,Monitor Arm,1 pcs,"1,450",Delivered
+ORD-1221,2026-01-07,Tarek Sample,tarek.sample@example.com,ALEXANDRIA ,Office Chair, 3,"EGP 3,200.00",DELIVERED
+ORD-1124,2026-03-19,  NOUR TEST,nour.test@example.com,Mansoura,CABLE TRAY , 2,280,canceled
+ORD-1141,2026-05-16,Tarek Placeholder,tarek.placeholder@example.com,Alex,DESK LAMP ,3,450,Delivered
+ORD-1090,10 Feb 2026,  HANA DEMO,Hana.Demo@EXAMPLE.com ,Giza,Desk Lamp,2,450,Delivered
+ORD-1001,24 Mar 2026,Salma Test,Salma.Test@EXAMPLE.com ,cairo ,Desk Lamp,1,EGP 450.00,delivered 
+ORD-1160,16 Mar 2026,nour  demo ,Nour.Demo@EXAMPLE.com ,cairo ,CABLE TRAY ,3 pcs,280,delivered 
+ORD-1095,24 Mar 2026,karim  test ,Karim.Test@EXAMPLE.com ,mansoura,CABLE TRAY ,2,EGP 280.00,delivered 
+ORD-1283,2026-04-26,omar  placeholder ,Omar.Placeholder@EXAMPLE.com ,Al Qahira,Desk Lamp,4 pcs,450,Delivered
+ORD-1118,2026-01-09,Mona Demo,mona.demo@example.com,giza,standing desk,2 pcs,"EGP 8,900.00",Delivered
+ORD-1136,04 Jan 2026,karim  test ,Karim.Test@EXAMPLE.com ,Alexandria,Monitor Arm,3 pcs,"1,450",delivered 
+ORD-1272,16/06/2026,Youssef Test,youssef.test@example.com,Mansoura,Cable Tray, 3,280,Delivered
+ORD-1190,12 Feb 2026,mona  test ,mona.test@example.com,Mansoura,monitor arm,2 pcs,"EGP 1,450.00",Delivered
+ORD-1158,21 Jan 2026,Hana Example,Hana.Example@EXAMPLE.com ,CAIRO,standing desk, 3,"8,900",DELIVERED
+ORD-1193,2026-02-05,Hana Test,hana.test@example.com,ALEXANDRIA ,MONITOR ARM ,3 pcs,"1,450",Cancelled
+ORD-1061,21 Feb 2026,mona  test ,mona.test@example.com,mansoura,monitor arm,9,"EGP 1,450.00",Delivered
+ORD-1205,2026-02-07,Hana Placeholder,Hana.Placeholder@EXAMPLE.com ,ALEXANDRIA ,Monitor Arm,2 pcs,1450,delivered 
+ORD-1039,2026-05-10,nour  sample ,nour.sample@example.com,mansoura,Office Chair,1,3200,Delivered
+ORD-1166,2026-04-02,  HANA PLACEHOLDER,Hana.Placeholder@EXAMPLE.com ,CAIRO,OFFICE CHAIR ,1 pcs,3200,Delivered
+ORD-1092,2026-01-18,  KARIM TEST,karim.test@example.com,Al Qahira,monitor arm,4,"1,450",Pending
+ORD-1189,09/05/2026,Nour Demo,nour.demo@example.com,Giza,DESK LAMP , 1,EGP 450.00,delivered 
+ORD-1106,01 Jan 2026,  ALI EXAMPLE,ali.example@example.com,El Mansoura,standing desk, 1,8900,Delivered
+ORD-1223,26 Apr 2026,  SALMA EXAMPLE,salma.example@example.com,El Mansoura,CABLE TRAY ,2,280,Delivered
+ORD-1192,2026-04-19,Mona Example,Mona.Example@EXAMPLE.com ,Mansoura,DESK LAMP , 2,450,Delivered
+ORD-1045,14/06/2026,salma  demo ,salma.demo@example.com,cairo ,Cable Tray,3,280,Delivered
+ORD-1063,21/04/2026,nour  demo ,Nour.Demo@EXAMPLE.com ,Mansoura,Office Chair,1 pcs,"3,200",DELIVERED
+ORD-1264,2026-01-26,tarek  example ,tarek.example@example.com,Alex,OFFICE CHAIR ,4 pcs,"3,200",Pending
+ORD-1186,25 Apr 2026,Dina Demo,dina.demo@example.com,Giza,Cable Tray, 4,280,Delivered
+ORD-1197,26/02/2026,  HANA SAMPLE,Hana.Sample@EXAMPLE.com ,mansoura,cable tray,3,280,Delivered
+ORD-1240,24/03/2026,mona  example ,Mona.Example@EXAMPLE.com ,Giza,Desk Lamp, 3,450,Delivered
+ORD-1218,30 May 2026,  OMAR TEST,omar.test@example.com,Giza,Standing Desk,2,"EGP 8,900.00",delivered 
+ORD-1027,16/01/2026,Tarek Placeholder,tarek.placeholder@example.com,Giza,cable tray,2,280,Cancelled
+ORD-1085,04 Jun 2026,nour  demo ,Nour.Demo@EXAMPLE.com ,Giza,desk lamp,3 pcs,450,Delivered
+ORD-1016,2026-05-05,Youssef Test,youssef.test@example.com,ALEXANDRIA ,monitor arm,1 pcs,"1,450",Delivered
+ORD-1265,2026-03-04,tarek  placeholder ,Tarek.Placeholder@EXAMPLE.com ,Alex,MONITOR ARM ,1 pcs,1450,Delivered
+ORD-1116,2026-06-09,Salma Example,salma.example@example.com,El Giza,OFFICE CHAIR , 3,3200,Delivered
+ORD-1154,28 May 2026,  HANA TEST,hana.test@example.com,mansoura,DESK LAMP ,1,450,Pending
+ORD-1146,20 Jan 2026,Salma Example,Salma.Example@EXAMPLE.com ,Al Qahira,desk lamp,1,450,Delivered
+ORD-1087,21/03/2026,karim  sample ,Karim.Sample@EXAMPLE.com ,Al Qahira,Desk Lamp,4 pcs,450,Cancelled
+ORD-1159,01 May 2026,Salma Sample,Salma.Sample@EXAMPLE.com ,mansoura,desk lamp,1 pcs,450,Delivered
+ORD-1296,19/06/2026,  YOUSSEF SAMPLE,Youssef.Sample@EXAMPLE.com ,Al Qahira,Desk Lamp, 1,EGP 450.00,delivered 
+ORD-1188,29/04/2026,Dina Sample,dina.sample@example.com,CAIRO,Monitor Arm,1 pcs,"EGP 1,450.00",canceled
+ORD-1190,12 Feb 2026,mona  test ,mona.test@example.com,Mansoura,monitor arm,2 pcs,"EGP 1,450.00",Delivered
+ORD-1183,15/04/2026,mona  placeholder ,Mona.Placeholder@EXAMPLE.com ,Cairo,standing desk,1 pcs,8900,Pending
+ORD-1230,28/02/2026,ali  test ,Ali.Test@EXAMPLE.com ,Cairo,CABLE TRAY ,1 pcs,280,canceled
+ORD-1149,2026-03-30,  OMAR TEST,Omar.Test@EXAMPLE.com ,El Giza,DESK LAMP ,1,450,delivered 
+ORD-1012,14/03/2026,mona  sample ,Mona.Sample@EXAMPLE.com ,El Giza,MONITOR ARM , 2,"1,450",Pending
+ORD-1089,31/02/2026,tarek  test ,tarek.test@example.com,El Mansoura,monitor arm,1,1450,delivered 
+ORD-1284,2026-06-25,  MONA DEMO,mona.demo@example.com,Alexandria,Office Chair,1 pcs,"3,200",delivered 
+ORD-1084,2026-04-25,Tarek Demo,tarek.demo@example.com,Giza,standing desk, 1,8900,DELIVERED
+ORD-1258,06/02/2026,  ALI EXAMPLE,ali.example@example.com,CAIRO,Cable Tray,3 pcs,280,DELIVERED
+ORD-1179,2026-01-25,hana  example ,Hana.Example@EXAMPLE.com ,El Giza,Monitor Arm,1 pcs,"1,450",Delivered
+ORD-1194,10 Jan 2026,Ali Demo,Ali.Demo@EXAMPLE.com ,Giza,standing desk,1,"EGP 8,900.00",Delivered
+ORD-1121,2026-04-22,Mona Placeholder,Mona.Placeholder@EXAMPLE.com ,Mansoura,office chair, 1,3200,DELIVERED
+ORD-1247,28 Apr 2026,hana  placeholder ,hana.placeholder@example.com,CAIRO,OFFICE CHAIR , 2,"EGP 3,200.00",canceled
+ORD-1125,15 Jun 2026,Mona Example,Mona.Example@EXAMPLE.com ,Alexandria,cable tray,1 pcs,280,Delivered
+ORD-1282,10/03/2026,Salma Example,Salma.Example@EXAMPLE.com ,Giza,standing desk, 1,"8,900",canceled
+ORD-1051,16/03/2026,  YOUSSEF DEMO,youssef.demo@example.com,Giza,CABLE TRAY ,2,280,Cancelled
+ORD-1030,03/03/2026,Hana Demo,hana.demo@example.com,Alexandria,office chair,3,"EGP 3,200.00",Delivered
+ORD-1259,09 Jan 2026,mona  demo ,Mona.Demo@EXAMPLE.com ,Mansoura,OFFICE CHAIR ,2 pcs,"EGP 3,200.00",Delivered
+ORD-1261,,  YOUSSEF EXAMPLE,Youssef.Example@EXAMPLE.com ,CAIRO,CABLE TRAY ,2 pcs,EGP 280.00,Delivered
+ORD-1020,2026-04-25,Tarek Example,Tarek.Example@EXAMPLE.com ,giza,Desk Lamp,1 pcs,450,canceled
+ORD-1028,26/04/2026,dina  demo ,dina.demo@example.com,Alex,DESK LAMP , 2,EGP 450.00,Cancelled
+ORD-1228,05/03/2026,Hana Example,Hana.Example@EXAMPLE.com ,El Giza,DESK LAMP ,1,EGP 450.00,Delivered
+ORD-1185,25 Apr 2026,Dina Demo,Dina.Demo@EXAMPLE.com ,El Mansoura,Desk Lamp,1 pcs,450,DELIVERED
+ORD-1042,25/02/2026,Tarek Sample,Tarek.Sample@EXAMPLE.com ,ALEXANDRIA ,DESK LAMP ,1,450,Cancelled
+ORD-1257,2026-04-23,  KARIM DEMO,karim.demo@example.com,El Giza,monitor arm, 1,"1,450",delivered 
+ORD-1177,2026-03-17,  TAREK SAMPLE,Tarek.Sample@EXAMPLE.com ,Mansoura,Standing Desk, 2,8900,Pending
+ORD-1080,2026-01-27,Karim Example,Karim.Example@EXAMPLE.com ,El Mansoura,cable tray,1,280,Delivered
+ORD-1211,11 Jun 2026,ali  placeholder ,ali.placeholder@example.com,Mansoura,Desk Lamp,1 pcs,450,Cancelled
+ORD-1082,2026-03-07,Nour Sample,nour.sample@example.com,giza,MONITOR ARM ,1,"EGP 1,450.00",Delivered
+ORD-1060,2026-04-20,Salma Placeholder,Salma.Placeholder@EXAMPLE.com ,CAIRO,Office Chair,1 pcs,"EGP 3,200.00",canceled
+ORD-1156,12 Mar 2026,Ali Sample,ali.sample@example.com,ALEXANDRIA ,MONITOR ARM , 3,1450,Delivered
+ORD-1115,01 Mar 2026,ali  example ,ali.example@example.com,Giza,Office Chair,2,3200,Delivered
+ORD-1207,10 Apr 2026,  YOUSSEF EXAMPLE,Youssef.Example@EXAMPLE.com ,Cairo,DESK LAMP ,2,450,delivered 
+ORD-1011,2026-04-02,Hana Sample,hana.sample@example.com,Giza,office chair, 1,3200,Delivered
+ORD-1035,19/01/2026,Nour Demo,nour.demo@example.com,CAIRO,Desk Lamp,4 pcs,450,Delivered
+ORD-1260,06 Jun 2026,Dina Demo,Dina.Demo@EXAMPLE.com ,El Giza,STANDING DESK ,1,8900,Delivered
+ORD-1269,2026-01-06,Salma Example,salma.example@example.com,mansoura,Office Chair, 3,"EGP 3,200.00",Cancelled
+ORD-1109,2026-02-12,  MONA DEMO,mona.demo@example.com,Giza,Desk Lamp,2,450,canceled
+ORD-1153,2026-03-19,  SALMA TEST,salma.test@example.com,El Mansoura,DESK LAMP ,1,450,delivered 
+ORD-1217,14/02/2026,tarek  demo ,Tarek.Demo@EXAMPLE.com ,Mansoura,Monitor Arm, 1,"EGP 1,450.00",Pending
+ORD-1058,17 Apr 2026,tarek  example ,Tarek.Example@EXAMPLE.com ,El Mansoura,Standing Desk,1 pcs,"EGP 8,900.00",Cancelled
+ORD-1107,2026-04-04,Ali Test,ali.test@example.com,Mansoura,Office Chair, 1,3200,Pending
+ORD-1254,2026-02-24,  YOUSSEF EXAMPLE,youssef.example@example.com,El Giza,Desk Lamp, 3,EGP 450.00,Delivered
+ORD-1024,2026-05-15,Salma Test,Salma.Test@EXAMPLE.com ,giza,OFFICE CHAIR ,4,"3,200",Delivered
+ORD-1173,07/03/2026,Hana Demo,Hana.Demo@EXAMPLE.com ,Giza,STANDING DESK ,2,"EGP 8,900.00",Delivered
+ORD-1025,08 Mar 2026,  DINA TEST,Dina.Test@EXAMPLE.com ,El Mansoura,Office Chair, 1,3200,Cancelled
+ORD-1120,08/01/2026,hana  placeholder ,hana.placeholder@example.com,El Giza,Desk Lamp, 1,EGP 450.00,Delivered
+ORD-1026,2026-05-11,Mona Test,mona.test@example.com,giza,OFFICE CHAIR , 2,3200,Cancelled
+ORD-1246,2026-06-20,  SALMA SAMPLE,Salma.Sample@EXAMPLE.com ,giza,Monitor Arm, 1,"EGP 1,450.00",Cancelled
+ORD-1173,07/03/2026,Hana Demo,Hana.Demo@EXAMPLE.com ,Giza,STANDING DESK ,2,"EGP 8,900.00",Delivered
+ORD-1250,08 Mar 2026,karim  sample ,karim.sample@example.com,giza,OFFICE CHAIR ,1,3200,Cancelled
+ORD-1196,11/05/2026,  SALMA EXAMPLE,salma.example@example.com,CAIRO,monitor arm, 2,"1,450",canceled
+ORD-1169,22/01/2026,mona  demo ,Mona.Demo@EXAMPLE.com ,Mansoura,DESK LAMP , 2,EGP 450.00,Delivered
+ORD-1055,10/04/2026,Ali Demo,Ali.Demo@EXAMPLE.com ,Cairo,STANDING DESK ,2 pcs,"8,900",Delivered
+ORD-1076,19/02/2026,  KARIM PLACEHOLDER,,ALEXANDRIA ,STANDING DESK , 1,"EGP 8,900.00",Delivered
+ORD-1184,10/03/2026,Omar Sample,omar.sample@example.com,ALEXANDRIA ,CABLE TRAY ,4,EGP 280.00,Cancelled
+ORD-1163,05 May 2026,Hana Sample,Hana.Sample@EXAMPLE.com ,El Mansoura,Office Chair,1 pcs,"3,200",Delivered
+ORD-1043,02/01/2026,karim  example ,karim.example@example.com,Mansoura,desk lamp,1 pcs,450,Delivered
+ORD-1144,18 Apr 2026,Omar Sample,Omar.Sample@EXAMPLE.com ,Mansoura,MONITOR ARM ,2 pcs,1450,DELIVERED
+ORD-1004,24 May 2026,Salma Demo,Salma.Demo@EXAMPLE.com ,Cairo,CABLE TRAY ,2,280,Delivered
+ORD-1171,2026-02-26,salma  demo ,,CAIRO,STANDING DESK , 1,"8,900",Pending
+ORD-1128,2026-06-18,  KARIM SAMPLE,Karim.Sample@EXAMPLE.com ,mansoura,Monitor Arm,1,"1,450",Delivered
+ORD-1153,2026-03-19,  SALMA TEST,salma.test@example.com,El Mansoura,DESK LAMP ,1,450,delivered 
+ORD-1019,2026-02-21,Dina Test,Dina.Test@EXAMPLE.com ,mansoura,Standing Desk, 3,"8,900",Delivered
+ORD-1036,2026-05-22,hana  example ,hana.example@example.com,cairo ,cable tray,1,280,Delivered
+ORD-1253,25 May 2026,Youssef Demo,Youssef.Demo@EXAMPLE.com ,Giza,office chair,1,3200,canceled
+ORD-1032,24/01/2026,  TAREK DEMO,tarek.demo@example.com,mansoura,STANDING DESK , 2,"EGP 8,900.00",Cancelled
+ORD-1164,09/04/2026,Youssef Placeholder,youssef.placeholder@example.com,El Mansoura,DESK LAMP ,2 pcs,450,Delivered
+ORD-1219,17/02/2026,Mona Example,Mona.Example@EXAMPLE.com ,mansoura,monitor arm, 2,1450,Delivered
+ORD-1271,2026-01-02,omar  example ,Omar.Example@EXAMPLE.com ,cairo ,cable tray,3 pcs,280,Delivered
+ORD-1015,2026-01-07,karim  sample ,Karim.Sample@EXAMPLE.com ,ALEXANDRIA ,cable tray,2 pcs,280,Delivered
+ORD-1174,10/01/2026,salma  sample ,salma.sample@example.com,Mansoura,desk lamp,2,450,Delivered
+ORD-1267,17 Jan 2026,salma  example ,Salma.Example@EXAMPLE.com ,cairo ,STANDING DESK ,1,"8,900",Delivered
+ORD-1300,20/05/2026,  NOUR EXAMPLE,nour.example@example.com,Mansoura,Standing Desk,1,"EGP 8,900.00",Delivered
+ORD-1104,17 Mar 2026,dina  example ,Dina.Example@EXAMPLE.com ,Cairo,Standing Desk,3,"EGP 8,900.00",canceled
+ORD-1274,2026-02-10,karim  demo ,karim.demo@example.com,Alex,office chair,1 pcs,"3,200",Pending
+ORD-1157,17/03/2026,Dina Test,dina.test@example.com,Cairo,Monitor Arm, 3,"1,450",canceled
+ORD-1152,2026-02-14,karim  sample ,karim.sample@example.com,Alexandria,desk lamp, 2,450,Delivered
+ORD-1212,2026-01-02,nour  test ,nour.test@example.com,Giza,desk lamp, 2,450,Delivered
+ORD-1200,2026-04-10,youssef  example ,youssef.example@example.com,mansoura,DESK LAMP ,2 pcs,450,Pending
+ORD-1075,02 May 2026,  MONA TEST,mona.test@example.com,Mansoura,office chair,4,3200,Delivered
+ORD-1113,14 May 2026,Nour Example,nour.example@example.com,Alexandria,OFFICE CHAIR ,1,3200,Delivered
+ORD-1057,2026-01-13,hana  test ,Hana.Test@EXAMPLE.com ,Mansoura,CABLE TRAY ,4,280,DELIVERED
+ORD-1242,2026-02-17,tarek  example ,Tarek.Example@EXAMPLE.com ,Alexandria,Office Chair,1,3200,canceled
+ORD-1010,12/04/2026,  HANA TEST,Hana.Test@EXAMPLE.com ,giza,DESK LAMP ,1 pcs,450,delivered 
+ORD-1249,23 Jun 2026,  YOUSSEF DEMO,Youssef.Demo@EXAMPLE.com ,ALEXANDRIA ,Office Chair, 3,"EGP 3,200.00",delivered 
+ORD-1145,12/02/2026,  DINA PLACEHOLDER,Dina.Placeholder@EXAMPLE.com ,Alex,desk lamp,1 pcs,EGP 450.00,Pending
+ORD-1266,31 Mar 2026,  SALMA SAMPLE,Salma.Sample@EXAMPLE.com ,mansoura,OFFICE CHAIR ,1 pcs,3200,canceled
+ORD-1018,04 Apr 2026,salma  example ,Salma.Example@EXAMPLE.com ,El Giza,Office Chair,2,"EGP 3,200.00",Delivered
+ORD-1137,2026-05-15,Omar Test,omar.test@example.com,giza,MONITOR ARM , 1,"1,450",Delivered
+ORD-1003,30 May 2026,Hana Demo,Hana.Demo@EXAMPLE.com ,Mansoura,OFFICE CHAIR ,1,"3,200",Delivered
+ORD-1238,29/06/2026,  NOUR TEST,Nour.Test@EXAMPLE.com ,Alex,Desk Lamp, 1,450,Delivered
+ORD-1187,2026-01-27,Nour Example,nour.example@example.com,giza,Cable Tray, 4,280,canceled
+ORD-1291,05/06/2026,Dina Example,dina.example@example.com,Cairo,CABLE TRAY ,3,280,Delivered
+ORD-1235,2026-06-30,Youssef Test,Youssef.Test@EXAMPLE.com ,El Giza,office chair, 3,"EGP 3,200.00",Delivered
+ORD-1232,26/02/2026,  NOUR PLACEHOLDER,Nour.Placeholder@EXAMPLE.com ,El Mansoura,Desk Lamp, 1,450,Delivered
+ORD-1181,2026-05-27,salma  sample ,salma.sample@example.com,El Giza,Office Chair,2,"3,200",DELIVERED
+ORD-1117,12 Jan 2026,karim  placeholder ,karim.placeholder@example.com,Mansoura,Standing Desk,1,8900,Delivered
+ORD-1215,02/03/2026,tarek  example ,tarek.example@example.com,CAIRO,Office Chair,1 pcs,"3,200",delivered 
+ORD-1088,09 Feb 2026,  DINA DEMO,Dina.Demo@EXAMPLE.com ,ALEXANDRIA ,office chair,2 pcs,3200,Delivered
+ORD-1094,2026-04-13,Dina Sample,dina.sample@example.com,Giza,MONITOR ARM , 1,1450,Pending
+ORD-1179,2026-01-25,hana  example ,Hana.Example@EXAMPLE.com ,El Giza,Monitor Arm,1 pcs,"1,450",Delivered
+ORD-1150,22/05/2026,  HANA PLACEHOLDER,hana.placeholder@example.com,Cairo,Cable Tray,1 pcs,280,Pending
+ORD-1182,12 Mar 2026,salma  sample ,salma.sample@example.com,Alexandria,Office Chair,2,"3,200",Cancelled
+ORD-1126,29 May 2026,omar  sample ,omar.sample@example.com,giza,standing desk, 2,"8,900",Delivered
+ORD-1175,2026-04-26,tarek  example ,Tarek.Example@EXAMPLE.com ,giza,Office Chair, 2,3200,Delivered
+ORD-1281,03/03/2026,omar  example ,Omar.Example@EXAMPLE.com ,Alex,Office Chair, 1,3200,DELIVERED
+ORD-1096,2026-06-18,Tarek Test,tarek.test@example.com,mansoura,Cable Tray,2 pcs,280,DELIVERED
+ORD-1167,22 Mar 2026,ali  demo ,ali.demo@example.com,Cairo,Standing Desk, 1,"EGP 8,900.00",canceled
+ORD-1290,13/04/2026,Hana Example,Hana.Example@EXAMPLE.com ,mansoura,Cable Tray, 2,280,Delivered
+ORD-1054,26/03/2026,Mona Example,mona.example@example.com,CAIRO,standing desk,4 pcs,8900,delivered 
+ORD-1287,2026-02-04,dina  test ,dina.test@example.com,CAIRO,desk lamp,1,EGP 450.00,Delivered
+ORD-1288,27/02/2026,  KARIM EXAMPLE,karim.example@example.com,cairo ,OFFICE CHAIR ,1,"EGP 3,200.00",Cancelled
+ORD-1052,09 Mar 2026,tarek  sample ,Tarek.Sample@EXAMPLE.com ,CAIRO,Cable Tray,4 pcs,EGP 280.00,delivered 
+ORD-1225,27 Jun 2026,Salma Sample,salma.sample@example.com,ALEXANDRIA ,standing desk,1,8900,Delivered
+ORD-1273,2026-05-07,Ali Test,Ali.Test@EXAMPLE.com ,Alexandria,standing desk, 2,"8,900",Delivered
+ORD-1139,2026-06-25,nour  test ,Nour.Test@EXAMPLE.com ,Alexandria,OFFICE CHAIR ,2 pcs,"EGP 3,200.00",DELIVERED
+ORD-1112,01 Mar 2026,  MONA DEMO,mona.demo@example.com,ALEXANDRIA ,STANDING DESK , 3,"EGP 8,900.00",Pending
+ORD-1279,24/02/2026,Tarek Test,tarek.test@example.com,Cairo,MONITOR ARM ,1 pcs,"1,450",Delivered
+ORD-1098,11/01/2026,mona  sample ,mona.sample@example.com,Al Qahira,DESK LAMP ,3,450,Delivered
+ORD-1222,03 Mar 2026,  SALMA EXAMPLE,Salma.Example@EXAMPLE.com ,giza,standing desk, 1,8900,Delivered
+ORD-1064,2026-04-25,omar  demo ,omar.demo@example.com,Mansoura,OFFICE CHAIR ,1,3200,Delivered
+ORD-1078,08 May 2026,Salma Demo,salma.demo@example.com,Alex,standing desk,4 pcs,"8,900",Delivered
+ORD-1079,12/05/2026,Omar Test,omar.test@example.com,El Mansoura,OFFICE CHAIR ,1 pcs,3200,delivered 
+ORD-1167,22 Mar 2026,ali  demo ,ali.demo@example.com,Cairo,Standing Desk, 1,"EGP 8,900.00",canceled
+ORD-1175,2026-04-26,tarek  example ,Tarek.Example@EXAMPLE.com ,giza,Office Chair, 2,3200,Delivered
+ORD-1108,11 Mar 2026,hana  example ,Hana.Example@EXAMPLE.com ,El Mansoura,DESK LAMP , 1,EGP 450.00,Delivered
+ORD-1227,12 Mar 2026,salma  demo ,Salma.Demo@EXAMPLE.com ,Mansoura,STANDING DESK , 3,"8,900",DELIVERED
+ORD-1131,2026-06-29,  ALI SAMPLE,Ali.Sample@EXAMPLE.com ,Alex,OFFICE CHAIR , 3,3200,delivered 
+ORD-1102,12 Jun 2026,tarek  test ,tarek.test@example.com,ALEXANDRIA ,CABLE TRAY ,2 pcs,280,Delivered
+ORD-1143,2026-05-21,nour  sample ,nour.sample@example.com,El Mansoura,Monitor Arm, 3,1450,Delivered
+ORD-1077,2026-03-18,Mona Placeholder,Mona.Placeholder@EXAMPLE.com ,mansoura,desk lamp,1 pcs,EGP 450.00,Delivered
+ORD-1220,2026-04-19,  TAREK PLACEHOLDER,Tarek.Placeholder@EXAMPLE.com ,Alexandria,office chair,2,"EGP 3,200.00",Pending
+ORD-1275,31/05/2026,Dina Sample,Dina.Sample@EXAMPLE.com ,Mansoura,CABLE TRAY ,2 pcs,280,Cancelled
+ORD-1066,19 Feb 2026,Hana Example,hana.example@example.com,Alex,office chair,4 pcs,"3,200",Delivered
+ORD-1178,21/06/2026,Omar Placeholder,Omar.Placeholder@EXAMPLE.com ,giza,monitor arm,4 pcs,1450,Delivered
+ORD-1081,17 Apr 2026,youssef  placeholder ,youssef.placeholder@example.com,Alex,office chair, 3,"EGP 3,200.00",Delivered
+ORD-1023,17 Jun 2026,  SALMA PLACEHOLDER,salma.placeholder@example.com,Giza,Cable Tray, 2,280,Delivered
+ORD-1068,18/04/2026,  KARIM EXAMPLE,karim.example@example.com,Mansoura,OFFICE CHAIR ,3 pcs,"3,200",delivered 
+ORD-1134,13 May 2026,Tarek Demo,Tarek.Demo@EXAMPLE.com ,CAIRO,CABLE TRAY ,two?,EGP 280.00,DELIVERED
+ORD-1071,07 Feb 2026,Hana Demo,Hana.Demo@EXAMPLE.com ,Cairo,Office Chair,1 pcs,"EGP 3,200.00",Delivered
+ORD-1138,07 Feb 2026,tarek  test ,tarek.test@example.com,mansoura,Monitor Arm,1 pcs,"1,450",delivered 
+ORD-1048,01/03/2026,youssef  test ,Youssef.Test@EXAMPLE.com ,cairo ,Monitor Arm, 1,,Delivered
+ORD-1002,2026-01-18,omar  demo ,omar.demo@example.com,El Giza,CABLE TRAY , 2,280,canceled
+ORD-1133,17/06/2026,Tarek Demo,tarek.demo@example.com,ALEXANDRIA ,Monitor Arm,4,"1,450",Delivered
+ORD-1049,2026-03-07,  NOUR PLACEHOLDER,nour.placeholder@example.com,mansoura,CABLE TRAY ,1,280,Delivered
+ORD-1086,22 Feb 2026,Nour Demo,nour.demo@example.com,Alex,CABLE TRAY ,3 pcs,280,canceled
+ORD-1083,2026-04-12,nour  sample ,nour.sample@example.com,Mansoura,Cable Tray,2,EGP 280.00,Delivered
+ORD-1038,05/01/2026,Dina Placeholder,Dina.Placeholder@EXAMPLE.com ,Al Qahira,OFFICE CHAIR ,2 pcs,"3,200",delivered 
+ORD-1161,2026-03-05,  HANA TEST,Hana.Test@EXAMPLE.com ,CAIRO,monitor arm,2 pcs,"EGP 1,450.00",Delivered
+ORD-1292,14 Apr 2026,  DINA EXAMPLE,Dina.Example@EXAMPLE.com ,Al Qahira,MONITOR ARM , 2,"EGP 1,450.00",Cancelled
+ORD-1013,14/01/2026,  YOUSSEF PLACEHOLDER,youssef.placeholder@example.com,El Mansoura,monitor arm,,1450,Delivered
+ORD-1210,2026-06-26,tarek  placeholder ,Tarek.Placeholder@EXAMPLE.com ,El Giza,Monitor Arm,3 pcs,1450,Delivered
+ORD-1199,2026-05-06,Nour Example,nour.example@example.com,CAIRO,office chair, 1,3200,Cancelled
+ORD-1072,2026-01-29,karim  sample ,Karim.Sample@EXAMPLE.com ,CAIRO,STANDING DESK , 1,"EGP 8,900.00",Delivered
+ORD-1214,26/01/2026,karim  sample ,Karim.Sample@EXAMPLE.com ,Cairo,CABLE TRAY , 2,EGP 280.00,Delivered
+ORD-1262,06 Jan 2026,Omar Test,omar.test@example.com,Alex,cable tray,1,280,Delivered
+ORD-1248,27 May 2026,Hana Example,Hana.Example@EXAMPLE.com ,ALEXANDRIA ,MONITOR ARM ,3,1450,Delivered
+ORD-1172,2026-05-04,Mona Demo,Mona.Demo@EXAMPLE.com ,El Mansoura,Office Chair,1 pcs,"EGP 3,200.00",Delivered
+ORD-1280,16/01/2026,omar  placeholder ,omar.placeholder@example.com,CAIRO,Monitor Arm,2 pcs,"1,450",delivered 
+ORD-1029,05/03/2026,Dina Example,Dina.Example@EXAMPLE.com ,Al Qahira,cable tray,1 pcs,280,Pending
+ORD-1233,2026-04-20,Dina Sample,Dina.Sample@EXAMPLE.com ,El Giza,Monitor Arm, 4,1450,Cancelled
+ORD-1111,13/01/2026,youssef  placeholder ,Youssef.Placeholder@EXAMPLE.com ,Al Qahira,Desk Lamp,2,450,Delivered
+ORD-1046,13/06/2026,tarek  demo ,tarek.demo@example.com,cairo ,monitor arm,4 pcs,1450,DELIVERED
+ORD-1177,2026-03-17,  TAREK SAMPLE,Tarek.Sample@EXAMPLE.com ,Mansoura,Standing Desk, 2,8900,Pending
+ORD-1053,07/01/2026,  SALMA DEMO,Salma.Demo@EXAMPLE.com ,giza,monitor arm,3 pcs,"EGP 1,450.00",Delivered
+ORD-1008,27 Apr 2026,karim  demo ,karim.demo@example.com,CAIRO,STANDING DESK , 2,"8,900",DELIVERED
+ORD-1040,2026-06-10,nour  test ,Nour.Test@EXAMPLE.com ,ALEXANDRIA ,Office Chair, 1,"EGP 3,200.00",Delivered
+ORD-1114,19/02/2026,hana  example ,Hana.Example@EXAMPLE.com ,El Mansoura,CABLE TRAY ,1,280,delivered 
+ORD-1047,18 Jan 2026,Dina Placeholder,Dina.Placeholder@EXAMPLE.com ,Alexandria,desk lamp,3,450,Delivered
+ORD-1061,21 Feb 2026,mona  test ,mona.test@example.com,mansoura,monitor arm,2,"EGP 1,450.00",Delivered
+ORD-1236,06 Feb 2026,Ali Placeholder,Ali.Placeholder@EXAMPLE.com ,El Giza,OFFICE CHAIR ,1,"3,200",DELIVERED
+ORD-1199,2026-05-06,Nour Example,nour.example@example.com,CAIRO,office chair, 1,3200,Cancelled
+ORD-1170,2026-06-30,karim  example ,karim.example@example.com,Mansoura,standing desk,2,"EGP 8,900.00",Delivered
+ORD-1151,16 Jan 2026,Dina Placeholder,dina.placeholder@example.com,Giza,CABLE TRAY , 2,EGP 280.00,Pending
+ORD-1021,01 Jan 2026,Youssef Example,,giza,Desk Lamp,4 pcs,450,Delivered
+ORD-1278,2026-02-16,Nour Placeholder,nour.placeholder@example.com,CAIRO,STANDING DESK ,3,"EGP 8,900.00",DELIVERED
+ORD-1206,03/01/2026,  MONA DEMO,Mona.Demo@EXAMPLE.com ,El Mansoura,STANDING DESK , 2,"8,900",delivered 
+ORD-1103,09/03/2026,  HANA EXAMPLE,hana.example@example.com,Mansoura,Cable Tray, 1,280,Delivered
+ORD-1119,06 Jan 2026,  TAREK EXAMPLE,Tarek.Example@EXAMPLE.com ,mansoura,STANDING DESK , 1,8900,delivered 
+ORD-1005,08 May 2026,  DINA TEST,Dina.Test@EXAMPLE.com ,Alexandria,Standing Desk, 2,8900,Delivered
+ORD-1263,2026-04-02,ali  placeholder ,ali.placeholder@example.com,cairo ,cable tray, 2,280,Pending
+ORD-1070,30 Apr 2026,  OMAR EXAMPLE,omar.example@example.com,giza,standing desk, 1,8900,canceled
+ORD-1252,09 May 2026,dina  placeholder ,dina.placeholder@example.com,El Mansoura,desk lamp, 3,450,Delivered
+ORD-1204,15/05/2026,Dina Placeholder,Dina.Placeholder@EXAMPLE.com ,mansoura,monitor arm,3,"1,450",Delivered
+ORD-1226,23 Jan 2026,  OMAR EXAMPLE,Omar.Example@EXAMPLE.com ,Alex,office chair, 4,"3,200",Delivered
+ORD-1034,14/04/2026,salma  placeholder ,Salma.Placeholder@EXAMPLE.com ,CAIRO,Cable Tray, 2,280,delivered 
+ORD-1091,14/06/2026,hana  demo ,hana.demo@example.com,giza,cable tray,2,280,Delivered
+ORD-1243,10/06/2026,  HANA DEMO,hana.demo@example.com,ALEXANDRIA ,OFFICE CHAIR , 2,3200,Delivered
+ORD-1299,2026-04-05,dina  example ,dina.example@example.com,CAIRO,Monitor Arm, 1,1450,Delivered
+ORD-1224,23/06/2026,dina  demo ,Dina.Demo@EXAMPLE.com ,cairo ,cable tray,4,EGP 280.00,Delivered
+ORD-1294,2026-06-06,tarek  demo ,Tarek.Demo@EXAMPLE.com ,Alex,CABLE TRAY ,3 pcs,280,canceled
+ORD-1237,14/04/2026,  OMAR DEMO,omar.demo@example.com,Cairo,standing desk,1 pcs,8900,Delivered
+ORD-1289,2026-04-03,nour  demo ,Nour.Demo@EXAMPLE.com ,ALEXANDRIA ,standing desk, 3,"EGP 8,900.00",Delivered
+ORD-1056,2026-03-05,  NOUR TEST,Nour.Test@EXAMPLE.com ,Al Qahira,CABLE TRAY , 1,280,Delivered
+ORD-1014,23 Feb 2026,Youssef Sample,youssef.sample@example.com,cairo ,DESK LAMP ,1,EGP 450.00,canceled
+ORD-1255,2026-04-04,  TAREK DEMO,Tarek.Demo@EXAMPLE.com ,Mansoura,STANDING DESK ,1 pcs,8900,Delivered
+ORD-1213,2026-06-15,  DINA PLACEHOLDER,dina.placeholder@example.com,Giza,OFFICE CHAIR , 2,3200,Delivered
+ORD-1270,2026-06-15,Karim Sample,karim.sample@example.com,Cairo,OFFICE CHAIR ,3 pcs,"3,200",Delivered
+ORD-1202,16 Apr 2026,karim  demo ,karim.demo@example.com,mansoura,MONITOR ARM ,4,TBC,Delivered
+ORD-1195,15 Jun 2026,  SALMA DEMO,salma.demo@example.com,El Mansoura,DESK LAMP ,2,EGP 450.00,Delivered
+ORD-1229,05/06/2026,Salma Test,Salma.Test@EXAMPLE.com ,CAIRO,OFFICE CHAIR , 4,3200,canceled
+ORD-1041,2026-04-28,  SALMA SAMPLE,Salma.Sample@EXAMPLE.com ,ALEXANDRIA ,standing desk,2,8900,Delivered
+ORD-1037,21/03/2026,nour  placeholder ,nour.placeholder@example.com,Alex,Office Chair,1 pcs,3200,Delivered
+ORD-1169,22/01/2026,mona  demo ,Mona.Demo@EXAMPLE.com ,Mansoura,DESK LAMP , 2,EGP 450.00,Delivered
+ORD-1105,2026-06-10,Hana Test,Hana.Test@EXAMPLE.com ,El Giza,CABLE TRAY ,1,280,Delivered
+ORD-1033,17/01/2026,  KARIM SAMPLE,karim.sample@example.com,giza,Desk Lamp,1 pcs,450,Delivered
+ORD-1191,27/03/2026,hana  placeholder ,hana.placeholder@example.com,ALEXANDRIA ,Standing Desk, 4,"EGP 8,900.00",Delivered
+ORD-1298,2026-04-26,youssef  sample ,youssef.sample@example.com,Alex,CABLE TRAY , 1,280,canceled
+ORD-1099,07/06/2026,Karim Sample,karim.sample@example.com,CAIRO,OFFICE CHAIR ,2 pcs,3200,Delivered
+ORD-1067,2026-05-02,  DINA SAMPLE,Dina.Sample@EXAMPLE.com ,Cairo,Cable Tray,1 pcs,280,Pending
+ORD-1297,27/01/2026,  TAREK EXAMPLE,tarek.example@example.com,Alex,cable tray,2 pcs,280,Delivered
+ORD-1198,26 Feb 2026,  OMAR PLACEHOLDER,omar.placeholder@example.com,Alexandria,Cable Tray,2 pcs,280,Delivered
+ORD-1123,2026-05-06,  DINA DEMO,Dina.Demo@EXAMPLE.com ,Al Qahira,STANDING DESK ,1,"EGP 8,900.00",Delivered

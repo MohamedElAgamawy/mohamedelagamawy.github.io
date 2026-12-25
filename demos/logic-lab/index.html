@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic lab: build a circuit in your browser</title><meta name="description" content="Place logic gates, wire them together and read the truth table.">
+<link rel="icon" href="../../icon.svg"><script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"><style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar .btn{padding:11px 14px}.bar span{font-weight:600;margin-right:4px}
+#board{border:2px solid var(--pine);border-radius:4px;overflow:auto;background:var(--soft)}
+svg{display:block;min-width:820px;width:100%;height:auto;touch-action:pan-x pan-y;user-select:none}
+.gate{cursor:grab}.gate rect{fill:var(--paper);stroke:var(--pine);stroke-width:2}.gate text{font:600 15px "Instrument Sans","Segoe UI",sans-serif;fill:var(--pine);text-anchor:middle;pointer-events:none}
+.gate.high rect{fill:var(--lime)}.gate.high text{fill:#10382b}.gate.sel rect{stroke:var(--red);stroke-width:4}.gate:focus{outline:none}.gate:focus-visible rect{stroke:var(--red);stroke-width:4}
+.wire{fill:none;stroke:var(--moss);stroke-width:3}.wire.high{stroke:#4aa52b;stroke-width:5}.wirehit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
+.pin{fill:var(--paper);stroke:var(--pine);stroke-width:2.5;cursor:crosshair}.pin.high{fill:#4aa52b}.pin:hover,.pin.from{fill:var(--red)}.pin:focus{outline:none}.pin:focus-visible{stroke:var(--red);stroke-width:5}.pinhit{fill:transparent;cursor:crosshair}
+#table{max-width:620px}
+</style></head><body>
+<header class="top"><div class="wrap"><nav><a href="../../">All projects</a></nav><h1>Logic lab</h1>
+<p>Build a digital circuit. Click an input to switch it on, or start with one of the examples and change it.</p></div></header>
+<main class="wrap tool">
+<section class="stack"><div class="bar" id="examples"><span>Examples</span></div><div class="bar" id="add"><span>Add</span></div>
+<div id="board"><svg viewBox="0 0 820 430" role="group" aria-label="Circuit board"></svg></div>
+<div class="bar"><button class="btn quiet" id="del">Delete selected</button><button class="btn quiet" id="clear">Clear the board</button><p class="status" id="msg" role="status"></p></div>
+<p>To connect two parts, click the dot on the right of one and then the dot on the left of the other. Drag a part to move it. Click a wire to remove it.</p></section>
+<section class="stack"><h2>Truth table</h2><p id="note"></p><div class="scroll" id="table"></div></section></main>
+<footer><div class="wrap"><p>A new web version, made with AI assistance, of an idea from my university: a Java logic lab I built with a six-person team in 2020. This version shares no code with it.</p></div></footer>
+<script type="module">
+import{evaluate,truthTable,pins,EXAMPLES}from"./logic.js";
+const $=s=>document.querySelector(s),svg=$("svg"),NS="http://www.w3.org/2000/svg",W=96,H=50;
+let parts={},wires=[],sel=null,from=null,count=0;
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p?.append(e);return e};
+const outPos=p=>[p.x+W,p.y+H/2],inPos=(p,i)=>[p.x,p.y+(pins(p.type)===1?H/2:i?H-12:12)];
+const say=t=>$("#msg").textContent=t;
+const press=(e,f)=>{e.addEventListener("click",v=>{v.stopPropagation();f()});e.addEventListener("keydown",v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();v.stopPropagation();f()}})};
+function draw(focus){
+  const v=evaluate(parts,wires);svg.replaceChildren();
+  for(const w of wires){const[a,b]=outPos(parts[w.from]),[c,d]=inPos(parts[w.to],w.pin),m=Math.max(30,(c-a)/2),path=`M${a} ${b}C${a+m} ${b} ${c-m} ${d} ${c} ${d}`;
+    el("path",{d:path,class:"wire"+(v[w.from]?" high":"")},svg);el("path",{d:path,class:"wirehit"},svg).onclick=()=>{wires=wires.filter(x=>x!==w);say("Wire removed.");draw()}}
+  for(const id in parts){const p=parts[id],label=p.name||p.type;
+    const g=el("g",{class:"gate"+(v[id]?" high":"")+(sel===id?" sel":""),transform:`translate(${p.x} ${p.y})`,tabindex:0,role:"button","data-id":id,"aria-label":`${label}, ${v[id]?1:0}`},svg);
+    el("rect",{width:W,height:H,rx:4},g);el("text",{x:W/2,y:p.type==="IN"||p.type==="OUT"?21:31},g).textContent=label;
+    if(p.type==="IN"||p.type==="OUT")el("text",{x:W/2,y:40},g).textContent=v[id]===null?"loop":v[id]?1:0;
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap(id)}else if(e.key==="Delete"){sel=id;remove()}});
+    g.addEventListener("pointerdown",e=>drag(e,id,g));
+    const pin=(x,y,cls,name,f)=>{const q=el("g",{},svg);el("circle",{cx:x,cy:y,r:14,class:"pinhit"},q);const c=el("circle",{cx:x,cy:y,r:7,class:"pin"+cls,tabindex:0,role:"button","aria-label":name},q);press(q,f)};
+    for(let i=0;i<pins(p.type);i++){const[x,y]=inPos(p,i);pin(x,y,"",`${label} input ${i+1}`,()=>join(id,i))}
+    if(p.type!=="OUT"){const[x,y]=outPos(p);pin(x,y,(v[id]?" high":"")+(from===id?" from":""),`${label} output`,()=>{from=from===id?null:id;say(from?`Now click the left dot of another part.`:"");draw()})}}
+  if(focus)svg.querySelector(`[data-id="${focus}"]`)?.focus();table()}
+function join(to,pin){if(!from){say("Start from the dot on the right side of a part.");return}
+  wires=wires.filter(w=>!(w.to===to&&w.pin===pin));wires.push({from,to,pin});from=null;
+  say(Object.values(evaluate(parts,wires)).includes(null)?"This circuit loops back on itself, so some values can't be worked out.":"Connected.");draw()}
+function tap(id){sel=id;if(parts[id].type==="IN")parts[id].on=!parts[id].on;draw(id)}
+function drag(e,id,g){const m=svg.getScreenCTM().a,p=parts[id],s={x:e.clientX,y:e.clientY,px:p.x,py:p.y};let moved=false;
+  const move=v=>{const dx=(v.clientX-s.x)/m,dy=(v.clientY-s.y)/m;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;p.x=Math.max(10,Math.min(820-W-10,s.px+dx));p.y=Math.max(6,Math.min(430-H-6,s.py+dy));draw()};
+  const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(!moved)tap(id)};
+  addEventListener("pointermove",move);addEventListener("pointerup",up);addEventListener("pointercancel",up)}
+function remove(){if(!sel||!parts[sel]){say("Click a part first.");return}delete parts[sel];wires=wires.filter(w=>w.from!==sel&&w.to!==sel);if(from===sel)from=null;sel=null;say("Part deleted.");draw()}
+function table(){const n=Object.values(parts).filter(p=>p.type==="IN").length,o=Object.values(parts).filter(p=>p.type==="OUT").length,t=$("#table");t.replaceChildren();
+  $("#note").textContent=!n||!o?"Add at least one input and one output to see the table.":n>5?"The table is shown for up to 5 inputs.":"Every combination of the inputs. The highlighted row is what the board shows now.";
+  if(!n||!o||n>5)return;const{ins,outs,rows}=truthTable(parts,wires),tb=document.createElement("table"),row=(cells,tag)=>{const r=tb.insertRow();cells.forEach(c=>{const x=document.createElement(tag);x.textContent=c;r.append(x)});return r};
+  row([...ins,...outs].map(i=>parts[i].name),"th");for(const r of rows){const e=row([...r.in,...r.out].map(x=>x===null?"loop":+x),"td");if(ins.every((id,i)=>!!parts[id].on===r.in[i]))e.style.background="var(--leaf)"}t.append(tb)}
+function load(name){parts=structuredClone(EXAMPLES[name].parts);wires=structuredClone(EXAMPLES[name].wires);sel=from=null;say(name+" loaded.");draw()}
+const btn=(box,t,f)=>{const b=document.createElement("button");b.className="btn quiet";b.textContent=t;b.onclick=f;$(box).append(b)};
+Object.keys(EXAMPLES).forEach(n=>btn("#examples",n,()=>load(n)));
+[["Input","IN"],["Output","OUT"],..."AND OR NOT NAND NOR XOR XNOR".split(" ").map(x=>[x,x])].forEach(([t,type])=>btn("#add",t,()=>{
+  const id="p"+ ++count,used=Object.values(parts).map(p=>p.name),names=type==="IN"?"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""):Array.from({length:40},(_,i)=>"Out "+(i+1));
+  parts[id]={type,x:360+count%5*22,y:20+count%7*50,on:false,name:type==="IN"||type==="OUT"?names.find(n=>!used.includes(n)):undefined};sel=id;say(t+" added. Drag it into place.");draw()}));
+$("#del").onclick=remove;$("#clear").onclick=()=>{parts={};wires=[];sel=from=null;say("Board cleared.");draw()};load("Half adder");say("");
+</script></body></html>

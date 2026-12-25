@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order data cleanup: run the Python script</title><meta name="description" content="Clean 315 messy orders with Python in your browser and download the Excel report.">
+<link rel="icon" href="../../icon.svg"><script src="../../theme.js"></script><link rel="stylesheet" href="../../style.css"></head><body>
+<header class="top"><div class="wrap"><nav><a href="../../">All projects</a></nav><h1>Order data cleanup</h1>
+<p>A shop has 315 orders with mixed date formats, repeated rows and three spellings of the same city. This Python script turns them into an Excel report.</p></div></header>
+<main class="wrap tool">
+<section class="stack"><div class="actions"><button class="btn" id="run">Clean the 315 orders</button><a class="btn quiet" id="get" hidden>Download the Excel report</a></div>
+<p class="status" id="msg" role="status">The first run also downloads Python.</p>
+<dl class="counts" id="counts" hidden></dl></section>
+<section class="stack" id="after" hidden><h2>Left for a person to decide</h2><p>The script doesn't guess. These rows go to their own sheet in the report.</p><div class="scroll" id="review"></div></section>
+<section class="two"><form class="stack" id="one"><h2>Try a messy order</h2>
+<label>Order date<input name="Order Date" value="7/3/2026"></label><label>Customer<input name="Customer" value="  mona   SAMPLE "></label>
+<label>City<input name="City" value="al qahira"></label><label>Quantity<input name="Qty" value="2 pcs"></label><label>Unit price<input name="Unit Price" value="EGP 1,250"></label>
+<label>Status<input name="Status" value="canceled"></label><div><button class="btn">Clean this order</button></div></form>
+<div class="result" aria-live="polite"><h3>After cleaning</h3><pre id="out">Change any field, then clean the order.</pre></div></section>
+<section class="stack"><h2>The code</h2><p><a href="clean_orders.py">clean_orders.py</a> does the work on this page. The orders are in <a href="orders_raw.csv">orders_raw.csv</a>, and <a href="make_raw_data.py">make_raw_data.py</a> created them.</p></section></main>
+<footer><div class="wrap"><p>Demo project made with AI assistance and made-up data. Everything runs in your browser, and nothing you type is sent anywhere.</p></div></footer>
+<script type="module">
+import{startPython}from"../python.js";
+const $=s=>document.querySelector(s),msg=$("#msg");let ready;
+const python=()=>ready??=startPython(["clean_orders.py","orders_raw.csv"],["xlsxwriter.whl"]).catch(e=>{ready=null;throw e});
+async function busy(btn,text,job){btn.disabled=true;msg.textContent=text;msg.className="status";try{await job(await python())}catch(e){console.error(e);msg.textContent="Python didn't load. Check your connection and try again.";msg.className="status bad"}btn.disabled=false}
+$("#run").onclick=e=>busy(e.target,"Loading Python and cleaning the orders…",py=>{
+  const r=JSON.parse(py.runPython(`
+import csv, json, clean_orders as c
+raw = list(csv.DictReader(open("orders_raw.csv", encoding="utf-8-sig")))
+ok, dup, review = c.build(raw, "orders_report.xlsx")
+json.dumps({"raw": len(raw), "ok": len(ok), "dup": len(dup), "review": [[n, why, r["Order ID"], r["Order Date"], r["City"], r["Qty"], r["Unit Price"]] for n, r, why in review]})`));
+  $("#counts").innerHTML=[["Rows in the file",r.raw],["Clean orders",r.ok],["Duplicates removed",r.dup],["Need a decision",r.review.length]].map(([t,n])=>`<div><dt>${t}</dt><dd>${n}</dd></div>`).join("");
+  const t=document.createElement("table"),row=(c,k)=>{const x=t.insertRow();c.forEach(v=>{const d=document.createElement(k);d.textContent=v===""?"(empty)":v;x.append(d)})};
+  row(["Row","Why","Order","Date","City","Quantity","Price"],"th");r.review.forEach(x=>row(x,"td"));$("#review").replaceChildren(t);
+  const a=$("#get");a.href=URL.createObjectURL(new Blob([py.FS.readFile("orders_report.xlsx")],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));a.download="orders_report.xlsx";
+  a.hidden=$("#counts").hidden=$("#after").hidden=false;msg.textContent="Done. The report has a summary with charts, the clean orders and the rows to check."});
+$("#one").onsubmit=e=>{e.preventDefault();busy(e.submitter||$("#one button"),"Loading Python…",py=>{
+  py.globals.set("row_json",JSON.stringify({"Order ID":"ORD-9001",Email:"mona@example.com",Product:"desk lamp",...Object.fromEntries(new FormData($("#one")))}));
+  $("#out").textContent=py.runPython(`
+import json, clean_orders as c
+ok, dup, review = c.clean([json.loads(row_json)])
+"Sent to a person. " + review[0][2] if review else "\\n".join(f"{k}: {v:%Y-%m-%d}" if k == "Order Date" else f"{k}: {v:,.0f} EGP" if k == "Unit Price" else f"{k}: {v}" for k, v in zip(c.COLS, ok[0]) if k not in ("Order ID", "Email", "Product"))`);
+  msg.textContent=""})};
+</script></body></html>
