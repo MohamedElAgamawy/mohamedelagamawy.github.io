@@ -1,21 +1,18 @@
 import "@fontsource-variable/alexandria";
-import "@fontsource-variable/instrument-sans/wdth.css";
+import "@fontsource-variable/figtree";
 import "./home.css";
 import { PROJECTS } from "./projects";
 import { WORDS } from "./words";
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!, root = document.documentElement, keep = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* The choice just isn't remembered. */ } };
-let ar = false; const say = (k: string) => WORDS[k][ar ? 1 : 0], dark = () => root.dataset.theme === "dark";
+let ar = false; const say = (k: string) => WORDS[k][ar ? 1 : 0];
 function speak(on: boolean) {
   ar = on; root.lang = on ? "ar" : "en"; root.dir = on ? "rtl" : "ltr"; document.title = say("title"); document.querySelectorAll<HTMLElement>("[data-t]").forEach(e => { e.textContent = say(e.dataset.t!); });
   for (const e of document.querySelectorAll<HTMLElement>("[data-p]")) { const [id, what] = e.dataset.p!.split("."), p = PROJECTS.find(p => p.id === id)!; e.textContent = what === "name" ? (on ? p.ar : p.name) : what === "about" ? (on ? p.arAbout : p.about) : what === "go" ? (on ? p.arGo : p.go) : p.codeName?.[on ? 1 : 0] ?? say("src"); }
-  $("#theme").textContent = say(dark() ? "light" : "dark");
+
 }
 $("#lang").onclick = () => { speak(!ar); keep("lang", ar ? "ar" : "en"); };
-$("#theme").onclick = () => { root.dataset.theme = dark() ? "light" : "dark"; keep("theme", root.dataset.theme); $("#theme").textContent = say(dark() ? "light" : "dark"); };
 let first: string | null = null; try { first = localStorage.getItem("lang"); } catch { /* Private window. */ } speak(location.hash === "#ar" || first === "ar");
-/** The newest repositories, straight from GitHub. The section stays hidden if GitHub can't be reached. */
-type Repo = { name: string; html_url: string; description: string | null; language: string | null; fork: boolean; pushed_at: string };
-fetch("https://api.github.com/users/MohamedElAgamawy/repos?sort=pushed&per_page=60").then(r => (r.ok ? r.json() : Promise.reject())).then((all: Repo[]) => {
-  const top = all.filter(r => !r.fork && r.description && r.name.toLowerCase() !== "mohamedelagamawy").slice(0, 6); if (!top.length) return;
-  $("#repos").append(...top.map(r => { const li = document.createElement("li"), a = document.createElement("a"), p = document.createElement("p"), s = document.createElement("span"); a.href = r.html_url; a.textContent = r.name; p.textContent = r.description; s.textContent = [r.language, new Date(r.pushed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })].filter(Boolean).join(", "); li.append(a, p, s); return li; })); $("#git").hidden = false;
-}).catch(() => {});
+/** Marks the part of the page you're reading in the menu. */
+const links = [...document.querySelectorAll<HTMLAnchorElement>("nav a")];
+const seen = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) links.forEach(a => { if (a.hash === `#${e.target.id}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }), { rootMargin: "-30% 0px -60%" });
+document.querySelectorAll("main section[id]").forEach(s => seen.observe(s));
