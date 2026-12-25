@@ -4,16 +4,16 @@ My projects, all running in your browser: **https://mohamedelagamawy.github.io**
 
 [![Cairo transport guide](https://mohamedelagamawy.github.io/img/transport.webp)](https://mohamedelagamawy.github.io/demos/transport/)
 
-## University projects
+## Projects
 
 | Project | What you can do | Code |
 | --- | --- | --- |
-| [Cairo transport guide](https://mohamedelagamawy.github.io/demos/transport/) | Plan a trip and ride along on a 3D map | [cairo-transport-guide](https://github.com/MohamedElAgamawy/cairo-transport-guide) |
+| [Cairo transport guide](https://mohamedelagamawy.github.io/demos/transport/) | Graduation project: plan a trip and ride along on a 3D map | [cairo-transport-guide](https://github.com/MohamedElAgamawy/cairo-transport-guide) |
 | [Online shop](https://mohamedelagamawy.github.io/demos/shop/) | Search by voice, scan QR codes, choose a delivery place | [online-shop](https://github.com/MohamedElAgamawy/online-shop) |
 | [Museum desk](https://mohamedelagamawy.github.io/demos/museum/) | Sell tickets and check them at the door | [museum-desk](https://github.com/MohamedElAgamawy/museum-desk) |
 | [Logic lab](https://mohamedelagamawy.github.io/demos/logic-lab/) | Build circuits and watch the signals | [logic-lab](https://github.com/MohamedElAgamawy/logic-lab) |
 | [FCIS Gym](https://mohamedelagamawy.github.io/demos/gym/) | Load a 3D barbell, book classes | [fcis-gym](https://github.com/MohamedElAgamawy/fcis-gym) |
-| [Fable search](https://mohamedelagamawy.github.io/demos/search/), [Frogger 3D](https://mohamedelagamawy.github.io/demos/games/), [image resizer](https://mohamedelagamawy.github.io/demos/resize/), [cipher lab](https://mohamedelagamawy.github.io/demos/ciphers/) | Search, play, resize, encode | [university-projects](https://github.com/MohamedElAgamawy/university-projects) |
+| [Fable search](https://mohamedelagamawy.github.io/demos/search/), [Frogger 3D](https://mohamedelagamawy.github.io/demos/games/), [image resizer](https://mohamedelagamawy.github.io/demos/resize/), [cipher lab](https://mohamedelagamawy.github.io/demos/ciphers/) | Search, play, resize, encode | [more-projects](https://github.com/MohamedElAgamawy/more-projects) |
 | [Catering order](https://mohamedelagamawy.github.io/demos/food-order/) | Order a meal and see the receipt | [food-catering-java](https://github.com/MohamedElAgamawy/food-catering-java) |
 
 ## Testing and Python
